@@ -1,0 +1,2 @@
+/usr/bin/ar qc libnet_gpudirecttcpx_flags.a CMakeFiles/net_gpudirecttcpx_flags.dir/flags.cc.o
+/usr/bin/ranlib libnet_gpudirecttcpx_flags.a

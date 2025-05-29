@@ -1,0 +1,2 @@
+/usr/bin/ar qc libnet_gpudirecttcpx_misc.a CMakeFiles/net_gpudirecttcpx_misc.dir/socket_utils.cc.o
+/usr/bin/ranlib libnet_gpudirecttcpx_misc.a

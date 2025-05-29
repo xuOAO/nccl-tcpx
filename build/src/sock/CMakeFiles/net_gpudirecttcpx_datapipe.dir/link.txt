@@ -1,0 +1,2 @@
+/usr/bin/ar qc libnet_gpudirecttcpx_datapipe.a CMakeFiles/net_gpudirecttcpx_datapipe.dir/datapipe.cc.o
+/usr/bin/ranlib libnet_gpudirecttcpx_datapipe.a

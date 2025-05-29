@@ -1,0 +1,2 @@
+/usr/bin/ar qc libnet_tcpx.a CMakeFiles/net_tcpx.dir/common.cc.o CMakeFiles/net_tcpx.dir/connect.cc.o CMakeFiles/net_tcpx.dir/net_tcpx.cc.o CMakeFiles/net_tcpx.dir/work_queue.cc.o
+/usr/bin/ranlib libnet_tcpx.a

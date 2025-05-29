@@ -1,0 +1,2 @@
+/usr/bin/ar qc libnet_gpudirecttcpx_gpu_lib.a CMakeFiles/net_gpudirecttcpx_gpu_lib.dir/common.cu.o CMakeFiles/net_gpudirecttcpx_gpu_lib.dir/cuda_wrapper.cu.o
+/usr/bin/ranlib libnet_gpudirecttcpx_gpu_lib.a

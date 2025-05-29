@@ -1,0 +1,2 @@
+/usr/bin/ar qc libnet_gpudirecttcpx_rxbufmgrclient_lib.a CMakeFiles/net_gpudirecttcpx_rxbufmgrclient_lib.dir/application_registry_client.cc.o CMakeFiles/net_gpudirecttcpx_rxbufmgrclient_lib.dir/flow_steer_proto_utils.cc.o CMakeFiles/net_gpudirecttcpx_rxbufmgrclient_lib.dir/rx_rule_client.cc.o CMakeFiles/net_gpudirecttcpx_rxbufmgrclient_lib.dir/unix_socket_client.cc.o CMakeFiles/net_gpudirecttcpx_rxbufmgrclient_lib.dir/unix_socket_connection.cc.o
+/usr/bin/ranlib libnet_gpudirecttcpx_rxbufmgrclient_lib.a

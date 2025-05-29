@@ -1,0 +1,3 @@
+# Hashes of file build rules.
+7384957d499d38349c750fe18141b23b src/rx_buf_mgr_client/proto/unix_socket_message.pb.h
+b3108e936dd26bea4fa05c5a79d7a956 src/rx_buf_mgr_client/proto/unix_socket_proto.pb.h

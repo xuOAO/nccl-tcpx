@@ -1,0 +1,2 @@
+/usr/bin/ar qc libnet_gpudirecttcpx_timeout_lib.a CMakeFiles/net_gpudirecttcpx_timeout_lib.dir/timeout.cc.o
+/usr/bin/ranlib libnet_gpudirecttcpx_timeout_lib.a

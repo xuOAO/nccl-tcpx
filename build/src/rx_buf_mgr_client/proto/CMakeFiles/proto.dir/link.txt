@@ -1,0 +1,2 @@
+/usr/bin/ar qc libproto.a CMakeFiles/proto.dir/unix_socket_proto.pb.cc.o CMakeFiles/proto.dir/unix_socket_message.pb.cc.o
+/usr/bin/ranlib libproto.a

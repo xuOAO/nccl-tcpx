@@ -1,0 +1,2 @@
+/usr/bin/ar qc libnet_gpudirecttcpx_pools_lib.a CMakeFiles/net_gpudirecttcpx_pools_lib.dir/rx_pool.cu.o CMakeFiles/net_gpudirecttcpx_pools_lib.dir/tx_pool.cu.o
+/usr/bin/ranlib libnet_gpudirecttcpx_pools_lib.a

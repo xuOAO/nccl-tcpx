@@ -1,0 +1,2 @@
+/usr/bin/ar qc libnet_gpudirecttcpx_adapter_nccl_lib.a CMakeFiles/net_gpudirecttcpx_adapter_nccl_lib.dir/adapter.cc.o CMakeFiles/net_gpudirecttcpx_adapter_nccl_lib.dir/debug.cc.o CMakeFiles/net_gpudirecttcpx_adapter_nccl_lib.dir/param.cc.o CMakeFiles/net_gpudirecttcpx_adapter_nccl_lib.dir/ret.cc.o
+/usr/bin/ranlib libnet_gpudirecttcpx_adapter_nccl_lib.a

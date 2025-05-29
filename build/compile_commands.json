@@ -1,0 +1,206 @@
+[
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build",
+  "command": "/usr/bin/c++ -Dnccl_net_EXPORTS -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/rx_buf_mgr_client -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/misc -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack/network/unpack -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/sock -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/stats  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/nccl-net.dir/src/nccl_plugin.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/nccl_plugin.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/nccl_plugin.cc",
+  "output": "CMakeFiles/nccl-net.dir/src/nccl_plugin.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_gpudirecttcpx_flags.dir/flags.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/flags.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/flags.cc",
+  "output": "src/CMakeFiles/net_gpudirecttcpx_flags.dir/flags.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_gpudirecttcpx_timeout_lib.dir/timeout.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/timeout.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/timeout.cc",
+  "output": "src/CMakeFiles/net_gpudirecttcpx_timeout_lib.dir/timeout.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src",
+  "command": "/usr/bin/c++  -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/rx_buf_mgr_client -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/misc -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack/network/unpack -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/sock -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/stats -isystem /usr/local/cuda/targets/x86_64-linux/include  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_tcpx.dir/common.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/common.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/common.cc",
+  "output": "src/CMakeFiles/net_tcpx.dir/common.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src",
+  "command": "/usr/bin/c++  -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/rx_buf_mgr_client -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/misc -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack/network/unpack -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/sock -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/stats -isystem /usr/local/cuda/targets/x86_64-linux/include  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_tcpx.dir/connect.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/connect.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/connect.cc",
+  "output": "src/CMakeFiles/net_tcpx.dir/connect.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src",
+  "command": "/usr/bin/c++  -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/rx_buf_mgr_client -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/misc -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack/network/unpack -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/sock -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/stats -isystem /usr/local/cuda/targets/x86_64-linux/include  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_tcpx.dir/net_tcpx.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/net_tcpx.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/net_tcpx.cc",
+  "output": "src/CMakeFiles/net_tcpx.dir/net_tcpx.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src",
+  "command": "/usr/bin/c++  -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/rx_buf_mgr_client -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/misc -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack/network/unpack -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/sock -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/stats -isystem /usr/local/cuda/targets/x86_64-linux/include  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_tcpx.dir/work_queue.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/work_queue.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/work_queue.cc",
+  "output": "src/CMakeFiles/net_tcpx.dir/work_queue.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src",
+  "command": "/usr/bin/c++  -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/rx_buf_mgr_client -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/misc -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack/network/unpack -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/sock -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/stats -isystem /usr/local/cuda/targets/x86_64-linux/include  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/test_rxd.dir/test_rxd.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/test_rxd.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/test_rxd.cc",
+  "output": "src/CMakeFiles/test_rxd.dir/test_rxd.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/adapter",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_gpudirecttcpx_adapter_lib.dir/adapter1.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/adapter1.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/adapter1.cc",
+  "output": "src/adapter/CMakeFiles/net_gpudirecttcpx_adapter_lib.dir/adapter1.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/adapter/nccl",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_gpudirecttcpx_adapter_nccl_lib.dir/adapter.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl/adapter.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl/adapter.cc",
+  "output": "src/adapter/nccl/CMakeFiles/net_gpudirecttcpx_adapter_nccl_lib.dir/adapter.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/adapter/nccl",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_gpudirecttcpx_adapter_nccl_lib.dir/debug.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl/debug.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl/debug.cc",
+  "output": "src/adapter/nccl/CMakeFiles/net_gpudirecttcpx_adapter_nccl_lib.dir/debug.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/adapter/nccl",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_gpudirecttcpx_adapter_nccl_lib.dir/param.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl/param.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl/param.cc",
+  "output": "src/adapter/nccl/CMakeFiles/net_gpudirecttcpx_adapter_nccl_lib.dir/param.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/adapter/nccl",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_gpudirecttcpx_adapter_nccl_lib.dir/ret.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl/ret.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl/ret.cc",
+  "output": "src/adapter/nccl/CMakeFiles/net_gpudirecttcpx_adapter_nccl_lib.dir/ret.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/gpu",
+  "command": "/usr/local/cuda/bin/nvcc -forward-unknown-to-host-compiler  --options-file CMakeFiles/net_gpudirecttcpx_pools_lib.dir/includes_CUDA.rsp  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -O3 -DNDEBUG -std=c++17 \"--generate-code=arch=compute_90,code=[compute_90,sm_90]\" -Xcompiler=-fPIC -x cu -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu/rx_pool.cu -o CMakeFiles/net_gpudirecttcpx_pools_lib.dir/rx_pool.cu.o",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu/rx_pool.cu",
+  "output": "src/gpu/CMakeFiles/net_gpudirecttcpx_pools_lib.dir/rx_pool.cu.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/gpu",
+  "command": "/usr/local/cuda/bin/nvcc -forward-unknown-to-host-compiler  --options-file CMakeFiles/net_gpudirecttcpx_pools_lib.dir/includes_CUDA.rsp  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -O3 -DNDEBUG -std=c++17 \"--generate-code=arch=compute_90,code=[compute_90,sm_90]\" -Xcompiler=-fPIC -x cu -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu/tx_pool.cu -o CMakeFiles/net_gpudirecttcpx_pools_lib.dir/tx_pool.cu.o",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu/tx_pool.cu",
+  "output": "src/gpu/CMakeFiles/net_gpudirecttcpx_pools_lib.dir/tx_pool.cu.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/gpu",
+  "command": "/usr/local/cuda/bin/nvcc -forward-unknown-to-host-compiler  --options-file CMakeFiles/net_gpudirecttcpx_gpu_lib.dir/includes_CUDA.rsp  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -O3 -DNDEBUG -std=c++17 \"--generate-code=arch=compute_90,code=[compute_90,sm_90]\" -Xcompiler=-fPIC -x cu -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu/common.cu -o CMakeFiles/net_gpudirecttcpx_gpu_lib.dir/common.cu.o",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu/common.cu",
+  "output": "src/gpu/CMakeFiles/net_gpudirecttcpx_gpu_lib.dir/common.cu.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/gpu",
+  "command": "/usr/local/cuda/bin/nvcc -forward-unknown-to-host-compiler  --options-file CMakeFiles/net_gpudirecttcpx_gpu_lib.dir/includes_CUDA.rsp  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -O3 -DNDEBUG -std=c++17 \"--generate-code=arch=compute_90,code=[compute_90,sm_90]\" -Xcompiler=-fPIC -x cu -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu/cuda_wrapper.cu -o CMakeFiles/net_gpudirecttcpx_gpu_lib.dir/cuda_wrapper.cu.o",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu/cuda_wrapper.cu",
+  "output": "src/gpu/CMakeFiles/net_gpudirecttcpx_gpu_lib.dir/cuda_wrapper.cu.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/misc",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_gpudirecttcpx_misc.dir/socket_utils.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/misc/socket_utils.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/misc/socket_utils.cc",
+  "output": "src/misc/CMakeFiles/net_gpudirecttcpx_misc.dir/socket_utils.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/devcomm",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack/network/unpack -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/misc -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm/nccl  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_gpudirecttcpx_devcomm_lib.dir/devcomm1.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm/devcomm1.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm/devcomm1.cc",
+  "output": "src/devcomm/CMakeFiles/net_gpudirecttcpx_devcomm_lib.dir/devcomm1.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/devcomm/nccl",
+  "command": "/usr/local/cuda/bin/nvcc -forward-unknown-to-host-compiler  --options-file CMakeFiles/net_gpudirecttcpx_devcomm_nccl_lib.dir/includes_CUDA.rsp  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -O3 -DNDEBUG -std=c++17 \"--generate-code=arch=compute_90,code=[compute_90,sm_90]\" -Xcompiler=-fPIC -x cu -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm/nccl/inline.cu -o CMakeFiles/net_gpudirecttcpx_devcomm_nccl_lib.dir/inline.cu.o",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm/nccl/inline.cu",
+  "output": "src/devcomm/nccl/CMakeFiles/net_gpudirecttcpx_devcomm_nccl_lib.dir/inline.cu.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/devcomm/nccl",
+  "command": "/usr/local/cuda/bin/nvcc -forward-unknown-to-host-compiler  --options-file CMakeFiles/net_gpudirecttcpx_devcomm_nccl_lib.dir/includes_CUDA.rsp  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -O3 -DNDEBUG -std=c++17 \"--generate-code=arch=compute_90,code=[compute_90,sm_90]\" -Xcompiler=-fPIC -x cu -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm/nccl/unpack1.cu -o CMakeFiles/net_gpudirecttcpx_devcomm_nccl_lib.dir/unpack1.cu.o",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm/nccl/unpack1.cu",
+  "output": "src/devcomm/nccl/CMakeFiles/net_gpudirecttcpx_devcomm_nccl_lib.dir/unpack1.cu.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/misc -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_gpudirecttcpx_rxbufmgrclient_lib.dir/application_registry_client.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/rx_buf_mgr_client/application_registry_client.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/rx_buf_mgr_client/application_registry_client.cc",
+  "output": "src/rx_buf_mgr_client/CMakeFiles/net_gpudirecttcpx_rxbufmgrclient_lib.dir/application_registry_client.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/misc -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_gpudirecttcpx_rxbufmgrclient_lib.dir/flow_steer_proto_utils.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/rx_buf_mgr_client/flow_steer_proto_utils.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/rx_buf_mgr_client/flow_steer_proto_utils.cc",
+  "output": "src/rx_buf_mgr_client/CMakeFiles/net_gpudirecttcpx_rxbufmgrclient_lib.dir/flow_steer_proto_utils.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/misc -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_gpudirecttcpx_rxbufmgrclient_lib.dir/rx_rule_client.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/rx_buf_mgr_client/rx_rule_client.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/rx_buf_mgr_client/rx_rule_client.cc",
+  "output": "src/rx_buf_mgr_client/CMakeFiles/net_gpudirecttcpx_rxbufmgrclient_lib.dir/rx_rule_client.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/misc -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_gpudirecttcpx_rxbufmgrclient_lib.dir/unix_socket_client.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/rx_buf_mgr_client/unix_socket_client.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/rx_buf_mgr_client/unix_socket_client.cc",
+  "output": "src/rx_buf_mgr_client/CMakeFiles/net_gpudirecttcpx_rxbufmgrclient_lib.dir/unix_socket_client.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/misc -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_gpudirecttcpx_rxbufmgrclient_lib.dir/unix_socket_connection.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/rx_buf_mgr_client/unix_socket_connection.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/rx_buf_mgr_client/unix_socket_connection.cc",
+  "output": "src/rx_buf_mgr_client/CMakeFiles/net_gpudirecttcpx_rxbufmgrclient_lib.dir/unix_socket_connection.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/proto.dir/unix_socket_proto.pb.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto/unix_socket_proto.pb.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto/unix_socket_proto.pb.cc",
+  "output": "src/rx_buf_mgr_client/proto/CMakeFiles/proto.dir/unix_socket_proto.pb.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/proto.dir/unix_socket_message.pb.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto/unix_socket_message.pb.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto/unix_socket_message.pb.cc",
+  "output": "src/rx_buf_mgr_client/proto/CMakeFiles/proto.dir/unix_socket_message.pb.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/sock",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack/network/unpack -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/misc -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_gpudirecttcpx_datapipe.dir/datapipe.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/sock/datapipe.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/sock/datapipe.cc",
+  "output": "src/sock/CMakeFiles/net_gpudirecttcpx_datapipe.dir/datapipe.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/sock",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/sock  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_gpudirecttcpx_sock_lib.dir/tcpx.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/sock/tcpx.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/sock/tcpx.cc",
+  "output": "src/sock/CMakeFiles/net_gpudirecttcpx_sock_lib.dir/tcpx.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/stats",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/misc -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/rx_buf_mgr_client -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack/network/unpack -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/sock -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/stats  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_gpudirecttcpx_stats_lib.dir/monitoring.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/stats/monitoring.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/stats/monitoring.cc",
+  "output": "src/stats/CMakeFiles/net_gpudirecttcpx_stats_lib.dir/monitoring.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/stats",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/misc -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/rx_buf_mgr_client -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack/network/unpack -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/sock -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/stats  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIC -o CMakeFiles/net_gpudirecttcpx_stats_lib.dir/tracepoint.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/stats/tracepoint.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/stats/tracepoint.cc",
+  "output": "src/stats/CMakeFiles/net_gpudirecttcpx_stats_lib.dir/tracepoint.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/stats",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/stats -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/rx_buf_mgr_client -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/misc -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack/network/unpack -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/sock  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/tracepoint_test.dir/tracepoint_test.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/stats/tracepoint_test.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/stats/tracepoint_test.cc",
+  "output": "src/stats/CMakeFiles/tracepoint_test.dir/tracepoint_test.cc.o"
+},
+{
+  "directory": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/stats",
+  "command": "/usr/bin/c++  -I/usr/local/cuda/targets/x86_64-linux/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/stats -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter -I/home/tcpx/nccl-tcpx/nccl/src/include -I/home/tcpx/nccl-tcpx/nccl/build/include -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/rx_buf_mgr_client -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/build/src/rx_buf_mgr_client/proto -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/misc -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack -I/home/tcpx/nccl-tcpx/nccl/src/device/network/unpack/network/unpack -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devcomm/nccl -I/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/sock  -D__FILENAME__='\"$(subst /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/,,$(abspath $<))\"' -Wall -Wextra -O3 -Wno-unused-parameter -Wno-stringop-truncation -O3 -DNDEBUG -std=gnu++17 -fPIE -o CMakeFiles/stats_buffer_test.dir/stats_buffer_test.cc.o -c /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/stats/stats_buffer_test.cc",
+  "file": "/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/stats/stats_buffer_test.cc",
+  "output": "src/stats/CMakeFiles/stats_buffer_test.dir/stats_buffer_test.cc.o"
+}
+]
