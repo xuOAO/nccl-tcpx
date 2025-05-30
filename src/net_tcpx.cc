@@ -602,7 +602,6 @@ tcpxResult_t tcpxInit(tcpxDebugLogger_t logFunction) {
         char fname[128];
         snprintf(fname, 128, "/sys/class/net/%s/device/numa_node", kTcpxSocketDevs[i].dev_name);
         //TCPXMODIFIED: add log
-        printf("open fname: %s\n", fname);
         FILE* f = fopen(fname, "r");
         if (!f) {
           global.tx_bindings.n_ranges[i] = 1;

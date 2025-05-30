@@ -171,7 +171,6 @@ static int bind_tx_queue(unsigned int ifindex, unsigned int dmabuf_fd,
         goto err_close;
     }
 
-    printf("got dmabuf id = %d\n", rsp->id);
     ret = rsp->id;
 
 err_close:
@@ -256,7 +255,6 @@ int get_gpumem_dmabuf_pages_fd(char* gpu_pci_addr, char* nic_pci_addr, CUdevicep
   //TCPXMODIFIED : 替换成ynl的bind_txq
   // ret = ioctl(*dma_buf_fd, DMA_BUF_CREATE_PAGES, &info);
   ret = bind_tx_queue(get_ifindex_from_pci(nic_pci_addr), *dma_buf_fd, &ys);
-  printf("nic_pci_addr %s, ifindex %d, dmabuf_id %d\n", nic_pci_addr, get_ifindex_from_pci(nic_pci_addr), ret);
   if (ret < 0) {
     perror("ioctl get dma_buf frags");
     err = -EIO;
