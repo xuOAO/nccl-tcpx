@@ -19,6 +19,7 @@
 
 #include <asm-generic/errno.h>
 #include <assert.h>
+#include <cstdio>
 #include <unistd.h>
 
 #include "../devcomm/inline.h"
@@ -51,10 +52,13 @@ static inline ssize_t gpudirectTCPXPostSend(int fd, int gpu_mem_fd, int size,
                                         int offset, int page_off,
                                         int gpu_mem_off, void* buf) {
   struct msghdr msg;
-  struct iovec iov;
+  //TCPXMODIFIED : 这里很奇怪，必须要iovlen > 1，否则会报错，我怀疑是linux mainline的bug
+  // struct iovec iov;
+  struct iovec iov[2];
   //TCPXMODIFIED : 这里的发送逻辑和linux mainline的发送逻辑不一致
   int v[1];
   v[0] = gpu_mem_fd;
+  printf("dmabuf_id = %d\n", gpu_mem_fd);
   // int v[2];
   // v[0] = gpu_mem_fd;
   char ctrl_data[CMSG_SPACE(2 * sizeof(int))];
@@ -71,26 +75,38 @@ static inline ssize_t gpudirectTCPXPostSend(int fd, int gpu_mem_fd, int size,
   //TCPXMODIFIED: cmsg->cmsg_len = CMSG_LEN(2 * sizeof(int));
   cmsg->cmsg_len = CMSG_LEN(sizeof(__u32));
 
-  msg.msg_iov = &iov;
-  msg.msg_iovlen = 1;
+  //TCPXMODIFIED : 这里很奇怪，必须要iovlen > 1，否则会报错，我怀疑是linux mainline的bug
+  // msg.msg_iov = &iov;
+  // msg.msg_iovlen = 1;
+  msg.msg_iov = iov;
+  msg.msg_iovlen = 2;
 
   ssize_t ret = 0;
 
   if (offset < size) {
     // theoretically tx doesn't send from main memory buf
-    iov.iov_base = (char*) buf + offset;
-    iov.iov_len = size - offset;
+    //TCPXMODIFIED : 这里很奇怪，必须要iovlen > 1，否则会报错，我怀疑是linux mainline的bug
+    // iov.iov_base = (char*) buf + offset;
+    // iov.iov_len = size - offset;
+    int halflen = (size - offset) / 2;
+    iov[0].iov_base = (char*) 0 + offset;
+    iov[0].iov_len = halflen;
+    iov[1].iov_base = (char*)iov[0].iov_base + halflen;
+    iov[1].iov_len = (size - offset) - halflen;
+    printf("iov[0].iov_base = %d, iov[0].iov_len = %d, iov[1].iov_base = %d, iov[1].iov_len = %d\n", iov[0].iov_base, iov[0].iov_len, iov[1].iov_base, iov[1].iov_len);
 
     //TCPXMODIFIED : 这里的发送逻辑和linux mainline的发送逻辑不一致
     // v[1] = gpu_mem_off + page_off + offset;
     // INFO(TCPX_NET, "v[1] %d = gpu_mem_off %d + page_off %d + offset %d", v[1], gpu_mem_off, page_off, offset);
     // memcpy((int*)CMSG_DATA(cmsg), v, 2 * sizeof(int));
     memcpy((int*)CMSG_DATA(cmsg), v, sizeof(int));
-    ret = sendmsg(fd, &msg, MSG_ZEROCOPY | MSG_DONTWAIT);
-    // if (ret < 0) {
-      // WARN("sendmsg() error: %s", strerror(errno));
-      // exit(1)
-    // }
+    //TCPXMODIFIED : 这里如果加了MSG_DONTWAIT，ret和iov_len会不一致，后面会报resource unavailable，不确定有没有影响
+    ret = sendmsg(fd, &msg, MSG_ZEROCOPY /*| MSG_DONTWAIT*/);
+    printf("sendmsg ret = %d\n", ret);
+    if (ret < 0) {
+      WARN("sendmsg() error: %s", strerror(errno));
+      exit(1);
+    }
     if (ret == 0) {
       WARN("sendmsg() ret 0, connection closed?");
     }
@@ -256,10 +272,9 @@ static inline ssize_t gpudirectTCPXRecv(int fd, void* data, int size,
 
   iov.iov_len = size - p->bytes_cnt;
   ret = recvmsg(fd, &msg, MSG_SOCK_DEVMEM | MSG_DONTWAIT);
-  printf("ret = %d, bytes_cnt = %d\n", ret, p->bytes_cnt);
   if (ret < 0) {
     if (errno == EAGAIN || errno == EWOULDBLOCK) {
-     printf("error = %d, %s\n", errno, strerror(errno)); 
+
     } else {
       WARN("Error for "
            "fd %d, %s iov_base %p, iov_len %d, size %d, pipe->byte_recv %d: "

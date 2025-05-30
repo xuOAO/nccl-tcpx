@@ -153,6 +153,7 @@ static int taskProgress(struct tcpxFdData* fd_data, struct tcpxTask* t, int* use
   int op = t->op; int mem_type = t->r->mem_type;
   // do {
     int s = t->size - t->offset;
+    // printf("op = %s, t->size = %d, t->offset = %d\n", op == TCPX_SOCKET_SEND ? "send" : "recv", t->size, t->offset);
     int flags = MSG_DONTWAIT;
     if (op == TCPX_SOCKET_SEND && kMinZcopySize > 0 && s >= kMinZcopySize)
       flags |= MSG_ZEROCOPY;
@@ -162,7 +163,6 @@ static int taskProgress(struct tcpxFdData* fd_data, struct tcpxTask* t, int* use
         bytes = recv(fd_data->fd, data + t->offset, s, flags);
       } else {
         //TCPXCOMMENT : 我应该期望这里走TCPX_PTR_CUDA
-        printf("recv on tcpx\n");
         bytes = gpudirectTCPXRecv(fd_data->fd, t->data, t->size, t->offset, t->pipe, t->request_offset,
                               user_buffer_count);
       }
@@ -1069,6 +1069,7 @@ static void enqueueTask(struct tcpxComm* comm,
   t->offset = 0;
   t->request_offset = r->offset;
   t->size = sz;
+  printf("enqueueTask, t->size %d\n", t->size);
   t->tx_count = 0;
   t->tx_i = 0;
   t->pipe->cnt_cache = 0;
@@ -1142,6 +1143,7 @@ static tcpxResult_t tcpxCommProgress(struct tcpxComm* comm) {
     if (idx < 0) idx += comm->num_socks;
     tcpxTaskQueue* tasks =
         &(comm->fd_data[comm->begin_fd_idx + idx].tasks);
+    //TCPXCOMMENT : 先处理inactive的任务，因为inactive的任务是已经完成传输的，所以需要先处理
     while (tasks->has_inactive()) {
       tcpxTask* t = tasks->next_inactive();
       t->r->size_pending -= t->size;
@@ -1176,6 +1178,7 @@ static tcpxResult_t tcpxCommProgress(struct tcpxComm* comm) {
     }
   }
 
+  //TCPXMODIFIED : 处理posted的任务
   if (comm->rq.has_posted()) {
     if (kRecvSync) {
       tcpxRequest* ar = comm->rq.next_posted();
@@ -1236,6 +1239,7 @@ static tcpxResult_t tcpxCommProgress(struct tcpxComm* comm) {
     int socket_idx = -1;
     while (ar->offset < ar->size && (socket_idx = comm->flow_mapper->pickFlow()) != -1) {
       uint32_t send_size = std::min(kDynamicChunkSize, ar->size - ar->offset);
+      printf("send_size %d, kDynamicChunkSize %d\n", send_size, kDynamicChunkSize);
       tcpxCtrl ctrl = {CTRL_NORMAL,
                        static_cast<uint16_t>(socket_idx),
                        send_size,
