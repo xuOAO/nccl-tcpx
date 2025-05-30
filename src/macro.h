@@ -26,7 +26,7 @@
 #define DRIVER_API
 #define GPU_LAZY_INIT
 
-#define EXIT_ON_CMSG_ERRORS
+//#define EXIT_ON_CMSG_ERRORS
 
 #define TCPX_TRACEPOINT
 

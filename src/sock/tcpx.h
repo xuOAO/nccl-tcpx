@@ -93,7 +93,7 @@ static inline ssize_t gpudirectTCPXPostSend(int fd, int gpu_mem_fd, int size,
     iov[0].iov_len = halflen;
     iov[1].iov_base = (char*)iov[0].iov_base + halflen;
     iov[1].iov_len = (size - offset) - halflen;
-    printf("iov[0].iov_base = %d, iov[0].iov_len = %d, iov[1].iov_base = %d, iov[1].iov_len = %d\n", iov[0].iov_base, iov[0].iov_len, iov[1].iov_base, iov[1].iov_len);
+    // printf("iov[0].iov_base = %d, iov[0].iov_len = %d, iov[1].iov_base = %d, iov[1].iov_len = %d\n", iov[0].iov_base, iov[0].iov_len, iov[1].iov_base, iov[1].iov_len);
 
     //TCPXMODIFIED : 这里的发送逻辑和linux mainline的发送逻辑不一致
     // v[1] = gpu_mem_off + page_off + offset;
@@ -102,7 +102,7 @@ static inline ssize_t gpudirectTCPXPostSend(int fd, int gpu_mem_fd, int size,
     memcpy((int*)CMSG_DATA(cmsg), v, sizeof(int));
     //TCPXMODIFIED : 这里如果加了MSG_DONTWAIT，ret和iov_len会不一致，后面会报resource unavailable，不确定有没有影响
     ret = sendmsg(fd, &msg, MSG_ZEROCOPY /*| MSG_DONTWAIT*/);
-    printf("sendmsg ret = %d\n", ret);
+    // printf("sendmsg ret = %d\n", ret);
     if (ret < 0) {
       WARN("sendmsg() error: %s", strerror(errno));
       exit(1);
@@ -170,8 +170,8 @@ static inline ssize_t process_recv_cmsg(struct msghdr* msg, void* data,
 
   for (cm = CMSG_FIRSTHDR(msg); cm; cm = CMSG_NXTHDR(msg, cm)) {
     if (cm->cmsg_level != SOL_SOCKET ||
-        (cm->cmsg_type != SCM_DEVMEM_OFFSET &&
-         cm->cmsg_type != SCM_DEVMEM_HEADER)
+        (cm->cmsg_type != SCM_DEVMEM_DMABUF &&
+         cm->cmsg_type != SCM_DEVMEM_LINEAR)
     ) {
       INFO(TCPX_NET, "cmsg: unknown %u.%u", cm->cmsg_level, cm->cmsg_type);
       continue;

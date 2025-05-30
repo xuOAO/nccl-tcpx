@@ -458,7 +458,7 @@ size_t defaultRxqs() {
 
 tcpxResult_t tcpxInit(tcpxDebugLogger_t logFunction) {
   //TCPXMODIFIED: add log
-  printf("load plugin successfully\n");
+  // printf("load plugin successfully\n");
   tcpx_log_func = logFunction;
 
   int enable = 1;
@@ -780,7 +780,7 @@ tcpxResult_t tcpxAccept_v5(void* listenComm, void** recvComm, devNetDeviceHandle
 
 tcpxResult_t tcpxRegMr(void* ocomm, void* data, int size, int type,
                                 void** mhandle) {
-  printf("tcpxRegMr, data %p, %d, type %s\n", data, size, type == TCPX_PTR_CUDA ? "cuda" : type == TCPX_PTR_HOST ? "host" : "unknown");
+  // printf("tcpxRegMr, data %p, %d, type %s\n", data, size, type == TCPX_PTR_CUDA ? "cuda" : type == TCPX_PTR_HOST ? "host" : "unknown");
 
   struct tcpxComm* comm = static_cast<tcpxComm*>(ocomm);
   if (comm == nullptr) {
@@ -919,7 +919,7 @@ tcpxResult_t tcpxIsend_v5(void* sendComm, void* data, int size,
   struct tcpxComm* comm =
       static_cast<struct tcpxComm*>(sendComm);
   struct tcpxMemHandle* memhandle = static_cast<tcpxMemHandle*>(mhandle);
-  printf("tcpxIsend_v5, comm %p, data %p, size %d, tag %d, mhandle->mem_type %s, request %p\n", comm, data, size, tag, memhandle->mem_type == TCPX_PTR_CUDA ? "cuda" : "host", request);
+  // printf("tcpxIsend_v5, comm %p, data %p, size %d, tag %d, mhandle->mem_type %s, request %p\n", comm, data, size, tag, memhandle->mem_type == TCPX_PTR_CUDA ? "cuda" : "host", request);
 
   if (comm->conn_state == CONN_FAILED) {
     return tcpxInternalError;
@@ -945,7 +945,7 @@ tcpxResult_t tcpxIrecv_v5(void* recvComm, int n, void** data,
       static_cast<struct tcpxComm*>(recvComm);
   if (n != 1) return tcpxInternalError;
   struct tcpxMemHandle *memhandle = static_cast<tcpxMemHandle*>(mhandles[0]);
-  printf("tcpxIrecv_v5, n %d, data %p, sizes %p, tags %p, mhandles->mem_type %s, request %p\n", n, data, sizes, tags, memhandle->mem_type == TCPX_PTR_CUDA ? "cuda" : "host", request);
+  // printf("tcpxIrecv_v5, n %d, data %p, sizes %p, tags %p, mhandles->mem_type %s, request %p\n", n, data, sizes, tags, memhandle->mem_type == TCPX_PTR_CUDA ? "cuda" : "host", request);
 
   if (comm->conn_state == CONN_FAILED) {
     return tcpxInternalError;
@@ -1069,7 +1069,7 @@ static void enqueueTask(struct tcpxComm* comm,
   t->offset = 0;
   t->request_offset = r->offset;
   t->size = sz;
-  printf("enqueueTask, t->size %d\n", t->size);
+  // printf("enqueueTask, t->size %d\n", t->size);
   t->tx_count = 0;
   t->tx_i = 0;
   t->pipe->cnt_cache = 0;
@@ -1239,7 +1239,7 @@ static tcpxResult_t tcpxCommProgress(struct tcpxComm* comm) {
     int socket_idx = -1;
     while (ar->offset < ar->size && (socket_idx = comm->flow_mapper->pickFlow()) != -1) {
       uint32_t send_size = std::min(kDynamicChunkSize, ar->size - ar->offset);
-      printf("send_size %d, kDynamicChunkSize %d\n", send_size, kDynamicChunkSize);
+      // printf("send_size %d, kDynamicChunkSize %d\n", send_size, kDynamicChunkSize);
       tcpxCtrl ctrl = {CTRL_NORMAL,
                        static_cast<uint16_t>(socket_idx),
                        send_size,
