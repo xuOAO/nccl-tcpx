@@ -162,6 +162,7 @@ static int taskProgress(struct tcpxFdData* fd_data, struct tcpxTask* t, int* use
         bytes = recv(fd_data->fd, data + t->offset, s, flags);
       } else {
         //TCPXCOMMENT : 我应该期望这里走TCPX_PTR_CUDA
+        printf("recv on tcpx\n");
         bytes = gpudirectTCPXRecv(fd_data->fd, t->data, t->size, t->offset, t->pipe, t->request_offset,
                               user_buffer_count);
       }
@@ -173,6 +174,8 @@ static int taskProgress(struct tcpxFdData* fd_data, struct tcpxTask* t, int* use
         bytes = send(fd_data->fd, data + t->offset, s, flags);
       } else {
         //TCPXCOMMENT : 我应该期望这里走TCPX_PTR_CUDA
+        //TCPXTODO : 这里把gpu_mem_fd改位dmabuf_id
+        //TCPXMODIFIED : 这里减小改动量，把gpu_mem_fd当作dmabuf_id
         bytes = gpudirectTCPXPostSend(fd_data->fd, t->r->gpu_mem_fd,
                                   t->size, t->offset, t->page_off,
                                   t->r->gpu_mem_off, t->pipe->buf);
@@ -805,9 +808,13 @@ tcpxResult_t tcpxRegMr(void* ocomm, void* data, int size, int type,
         char* nic_pci_addr = strrchr(kTcpxSocketDevs[comm->dev].pci_path, '/') + 1;
         void* gpu;
         TCPXCHECK(gpu_current_dev(global.gpus, &gpu));
-        TCPXCHECK(gpu_tx_reg_mr(gpu, &(memHandle->gpu_tx), &(memHandle->gpu_mem_fd),
+        //TCPXMODIFIED : gpu_mem_fd因改位gpu_dmabuf_id，然后cmsg里面塞dmabuf_id
+        TCPXCHECK(gpu_tx_reg_mr(gpu, &(memHandle->gpu_tx), &(memHandle->dmabuf_id),
             nic_pci_addr, data, size));
-        if (memHandle->gpu_mem_fd < 0) {
+        // TCPXCHECK(gpu_tx_reg_mr(gpu, &(memHandle->gpu_tx), &(memHandle->gpu_mem_fd),
+        //     nic_pci_addr, data, size));
+        //TCPXMODIFIED : gpu_mem_fd因改位gpu_dmabuf_id，然后cmsg里面塞dmabuf_id
+        if (memHandle->dmabuf_id < 0) {
           WARN("get_gpumem_dmabuf_pages_fd() failed!");
           return tcpxInternalError;
         }
@@ -841,6 +848,7 @@ tcpxResult_t tcpxDeregMr(void* ocomm, void* mhandle) {
       break;
     }
     case TCPX_PTR_CUDA: {
+      //TCPXTODO : 这里应再添加ynl_sock_destroy(ys);
       SYSCHECK(close(memHandle->gpu_mem_fd), "close gpu_mem_fd");
       if (kUseDmaBuf) {
         TCPXCHECK(gpu_tx_dereg_mr(memHandle->gpu, memHandle->gpu_tx));
@@ -887,7 +895,10 @@ static tcpxResult_t tcpxGetRequest(struct tcpxComm* comm,
   r->data = data;
   r->offset = 0;
   r->size = size;
-  r->gpu_mem_fd = mhandle->gpu_mem_fd;
+  //TCPXTODO : gpu_mem_fd应改位gpu_dmabuf_id，然后cmsg里面塞dmabuf_id
+  //TCPXMODIFIED : 这里尽量减小改动量了，把dmabuf_id直接塞给gpu_mem_fd
+  // r->gpu_mem_fd = mhandle->gpu_mem_fd;
+  r->gpu_mem_fd = mhandle->dmabuf_id;
   r->gpu_mem_off = (char*)data - (char*)mhandle->ptr;
   if (op == TCPX_SOCKET_SEND)
     r->size_pending = size;

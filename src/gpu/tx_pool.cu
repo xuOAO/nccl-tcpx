@@ -149,7 +149,6 @@ static int bind_tx_queue(unsigned int ifindex, unsigned int dmabuf_fd,
     struct netdev_bind_tx_rsp *rsp = NULL;
     struct ynl_error yerr;
     int ret = -1;
-    uint32_t tx_dmabuf_id;
 
     *ys = ynl_sock_create(&ynl_netdev_family, &yerr);
     if (!*ys) {
@@ -173,8 +172,7 @@ static int bind_tx_queue(unsigned int ifindex, unsigned int dmabuf_fd,
     }
 
     printf("got dmabuf id = %d\n", rsp->id);
-    tx_dmabuf_id = rsp->id;
-    ret = 0;
+    ret = rsp->id;
 
 err_close:
     if (ret < 0) {
@@ -189,7 +187,8 @@ err_close:
     return ret;
 }
 
-int get_gpumem_dmabuf_pages_fd(char* gpu_pci_addr, char* nic_pci_addr, CUdeviceptr gpu_mem, size_t gpu_mem_sz, int* dma_buf_fd) {
+//TCPXMODIFIED : 添加，这里添加dmabuf_id
+int get_gpumem_dmabuf_pages_fd(char* gpu_pci_addr, char* nic_pci_addr, CUdeviceptr gpu_mem, size_t gpu_mem_sz, int* dma_buf_fd, int* dmabuf_id) {
   int err, ret, fd;
   //TCPXMODIFIED : 我需要一个ys来绑定txq
   struct ynl_sock *ys = NULL;
@@ -257,12 +256,13 @@ int get_gpumem_dmabuf_pages_fd(char* gpu_pci_addr, char* nic_pci_addr, CUdevicep
   //TCPXMODIFIED : 替换成ynl的bind_txq
   // ret = ioctl(*dma_buf_fd, DMA_BUF_CREATE_PAGES, &info);
   ret = bind_tx_queue(get_ifindex_from_pci(nic_pci_addr), *dma_buf_fd, &ys);
-  printf("nic_pci_addr %s, ifindex %d\n", nic_pci_addr, get_ifindex_from_pci(nic_pci_addr));
+  printf("nic_pci_addr %s, ifindex %d, dmabuf_id %d\n", nic_pci_addr, get_ifindex_from_pci(nic_pci_addr), ret);
   if (ret < 0) {
     perror("ioctl get dma_buf frags");
     err = -EIO;
     goto err_close_dmabuf;
   }
+  *dmabuf_id = ret;
   return ret;
 
 err_close_dmabuf:

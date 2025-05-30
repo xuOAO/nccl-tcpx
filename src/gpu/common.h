@@ -25,8 +25,10 @@
 
 #define MAX_TX_BUFS 128 * 1024
 struct gpuTx {
+  //TCPXMODIFIED : 这里把dma_buf_fd改成dmabuf_id
   int gpu_mem_fd;
   int dma_buf_fd;
+  int dmabuf_id;
 };
 
 class CuIpcMemfdHandle {

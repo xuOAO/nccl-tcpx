@@ -25,8 +25,12 @@
 int get_gpumem_pages_fd(char* pci_addr, CUdeviceptr gpu_mem, size_t gpu_mem_sz,
                          int* align_offp);
 
+//TCPXMODIFIED : 添加dmabuf_id
+// int get_gpumem_dmabuf_pages_fd(char* gpu_pci_addr, char* nic_pci_addr,
+//                                CUdeviceptr gpu_mem, size_t gpu_mem_sz,
+//                                int* dma_buf_fd);
 int get_gpumem_dmabuf_pages_fd(char* gpu_pci_addr, char* nic_pci_addr,
                                CUdeviceptr gpu_mem, size_t gpu_mem_sz,
-                               int* dma_buf_fd);
+                               int* dma_buf_fd, int* dmabuf_id);
 
 #endif  // NET_GPUDIRECTTCPX_CUDA_TX_POOL_H_

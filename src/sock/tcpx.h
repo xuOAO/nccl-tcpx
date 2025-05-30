@@ -45,13 +45,18 @@
 // helpers
 ////
 
+//TCPXTODO : 这里gpu_mem_fd需要改成dmabuf_id，然后cmsg里面塞dmabuf_id
+//TCPXMODIFIED : 这里减小改动量，把gpu_mem_fd当作dmabuf_id
 static inline ssize_t gpudirectTCPXPostSend(int fd, int gpu_mem_fd, int size,
                                         int offset, int page_off,
                                         int gpu_mem_off, void* buf) {
   struct msghdr msg;
   struct iovec iov;
-  int v[2];
+  //TCPXMODIFIED : 这里的发送逻辑和linux mainline的发送逻辑不一致
+  int v[1];
   v[0] = gpu_mem_fd;
+  // int v[2];
+  // v[0] = gpu_mem_fd;
   char ctrl_data[CMSG_SPACE(2 * sizeof(int))];
 
   memset(&msg, 0, sizeof(msg));
@@ -61,8 +66,10 @@ static inline ssize_t gpudirectTCPXPostSend(int fd, int gpu_mem_fd, int size,
 
   struct cmsghdr* cmsg = CMSG_FIRSTHDR(&msg);
   cmsg->cmsg_level = SOL_SOCKET;
-  cmsg->cmsg_type = SCM_DEVMEM_OFFSET;
-  cmsg->cmsg_len = CMSG_LEN(2 * sizeof(int));
+  //TCPXMODIFIED: cmsg->cmsg_type = SCM_DEVMEM_OFFSET;
+  cmsg->cmsg_type = SCM_DEVMEM_DMABUF;
+  //TCPXMODIFIED: cmsg->cmsg_len = CMSG_LEN(2 * sizeof(int));
+  cmsg->cmsg_len = CMSG_LEN(sizeof(__u32));
 
   msg.msg_iov = &iov;
   msg.msg_iovlen = 1;
@@ -74,9 +81,11 @@ static inline ssize_t gpudirectTCPXPostSend(int fd, int gpu_mem_fd, int size,
     iov.iov_base = (char*) buf + offset;
     iov.iov_len = size - offset;
 
-    v[1] = gpu_mem_off + page_off + offset;
+    //TCPXMODIFIED : 这里的发送逻辑和linux mainline的发送逻辑不一致
+    // v[1] = gpu_mem_off + page_off + offset;
     // INFO(TCPX_NET, "v[1] %d = gpu_mem_off %d + page_off %d + offset %d", v[1], gpu_mem_off, page_off, offset);
-    memcpy((int*)CMSG_DATA(cmsg), v, 2 * sizeof(int));
+    // memcpy((int*)CMSG_DATA(cmsg), v, 2 * sizeof(int));
+    memcpy((int*)CMSG_DATA(cmsg), v, sizeof(int));
     ret = sendmsg(fd, &msg, MSG_ZEROCOPY | MSG_DONTWAIT);
     // if (ret < 0) {
       // WARN("sendmsg() error: %s", strerror(errno));
@@ -247,9 +256,10 @@ static inline ssize_t gpudirectTCPXRecv(int fd, void* data, int size,
 
   iov.iov_len = size - p->bytes_cnt;
   ret = recvmsg(fd, &msg, MSG_SOCK_DEVMEM | MSG_DONTWAIT);
+  printf("ret = %d, bytes_cnt = %d\n", ret, p->bytes_cnt);
   if (ret < 0) {
     if (errno == EAGAIN || errno == EWOULDBLOCK) {
-      //
+     printf("error = %d, %s\n", errno, strerror(errno)); 
     } else {
       WARN("Error for "
            "fd %d, %s iov_base %p, iov_len %d, size %d, pipe->byte_recv %d: "

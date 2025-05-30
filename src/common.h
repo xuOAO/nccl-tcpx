@@ -93,6 +93,10 @@ struct tcpxMemHandle {
   int mem_type;
   int gpu_mem_fd;
   // int dma_buf_fd;
+  //TCPXTODO : 添加rx_tx相关的管理数据
+  //TCPXMODIFIED : 这里应添加dmabuf_id还有对应的ynl_sock
+  int dmabuf_id;
+  void* ynl_sock;
   void* gpu;
   void* gpu_tx;
 };

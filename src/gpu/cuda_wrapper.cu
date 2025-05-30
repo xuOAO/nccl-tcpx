@@ -223,7 +223,7 @@ tcpxResult_t gpu_get_rxmem(void* gpu, void** rxmem) {
   return tcpxSuccess;
 }
 
-tcpxResult_t gpu_tx_reg_mr(void* gpu, void** gpu_tx, int* fd, char* nic_pci_addr, void* buf, size_t sz) {
+tcpxResult_t gpu_tx_reg_mr(void* gpu, void** gpu_tx, int* dmabuf_id, char* nic_pci_addr, void* buf, size_t sz) {
   struct gpuDev *_gpu = (struct gpuDev *)gpu;
 
   struct gpuTx *_gpu_tx;
@@ -231,8 +231,11 @@ tcpxResult_t gpu_tx_reg_mr(void* gpu, void** gpu_tx, int* fd, char* nic_pci_addr
   TCPXCHECK(gpu_push_current(gpu));
 
   TCPXCHECK(tcpxCalloc(&_gpu_tx, 1));
+  //TCPXMODIFIED : 添加dmabuf_id
+  // int ret = get_gpumem_dmabuf_pages_fd(_gpu->pci_addr, nic_pci_addr,
+  //                                (CUdeviceptr)buf, sz, &(_gpu_tx->dma_buf_fd));
   int ret = get_gpumem_dmabuf_pages_fd(_gpu->pci_addr, nic_pci_addr,
-                                 (CUdeviceptr)buf, sz, &(_gpu_tx->dma_buf_fd));
+                                 (CUdeviceptr)buf, sz, &(_gpu_tx->dma_buf_fd), &(_gpu_tx->dmabuf_id));
   if (ret < 0) {
     WARN("gpu_tx_reg_mr failed %d", ret);
     return tcpxInternalError;
@@ -242,7 +245,9 @@ tcpxResult_t gpu_tx_reg_mr(void* gpu, void** gpu_tx, int* fd, char* nic_pci_addr
   TCPXCHECK(gpu_pop_current(nullptr, nullptr));
 
   *gpu_tx = _gpu_tx;
-  *fd = _gpu_tx->gpu_mem_fd;
+  //TCPXMODIFIED : 替换
+  // *fd = _gpu_tx->gpu_mem_fd;
+  *dmabuf_id = _gpu_tx->dmabuf_id;
   return tcpxSuccess;
 }
 
