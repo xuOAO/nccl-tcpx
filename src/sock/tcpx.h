@@ -58,7 +58,7 @@ static inline ssize_t gpudirectTCPXPostSend(int fd, int gpu_mem_fd, int size,
   //TCPXMODIFIED : 这里的发送逻辑和linux mainline的发送逻辑不一致
   int v[1];
   v[0] = gpu_mem_fd;
-  printf("dmabuf_id = %d\n", gpu_mem_fd);
+  // printf("dmabuf_id = %d\n", gpu_mem_fd);
   // int v[2];
   // v[0] = gpu_mem_fd;
   char ctrl_data[CMSG_SPACE(2 * sizeof(int))];
