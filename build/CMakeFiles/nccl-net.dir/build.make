@@ -100,6 +100,7 @@ libnccl-net.so: src/libnet_gpudirecttcpx_timeout_lib.a
 libnccl-net.so: src/libnet_gpudirecttcpx_flags.a
 libnccl-net.so: src/gpu/libnet_gpudirecttcpx_gpu_lib.a
 libnccl-net.so: src/gpu/libnet_gpudirecttcpx_pools_lib.a
+libnccl-net.so: /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devmemtcp/libynl.a
 libnccl-net.so: src/rx_buf_mgr_client/libnet_gpudirecttcpx_rxbufmgrclient_lib.a
 libnccl-net.so: src/rx_buf_mgr_client/proto/libproto.a
 libnccl-net.so: /usr/lib/x86_64-linux-gnu/libprotobuf.so

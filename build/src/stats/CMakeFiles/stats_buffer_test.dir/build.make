@@ -100,6 +100,7 @@ src/stats/stats_buffer_test: src/stats/libnet_gpudirecttcpx_stats_lib.a
 src/stats/stats_buffer_test: src/libnet_tcpx.a
 src/stats/stats_buffer_test: src/gpu/libnet_gpudirecttcpx_gpu_lib.a
 src/stats/stats_buffer_test: src/gpu/libnet_gpudirecttcpx_pools_lib.a
+src/stats/stats_buffer_test: /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devmemtcp/libynl.a
 src/stats/stats_buffer_test: src/rx_buf_mgr_client/libnet_gpudirecttcpx_rxbufmgrclient_lib.a
 src/stats/stats_buffer_test: src/rx_buf_mgr_client/proto/libproto.a
 src/stats/stats_buffer_test: /usr/lib/x86_64-linux-gnu/libprotobuf.so

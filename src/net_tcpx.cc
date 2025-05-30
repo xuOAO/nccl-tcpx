@@ -161,6 +161,7 @@ static int taskProgress(struct tcpxFdData* fd_data, struct tcpxTask* t, int* use
         WARN("NET/" PRODUCT_NAME " requested receive on host mem buffer");
         bytes = recv(fd_data->fd, data + t->offset, s, flags);
       } else {
+        //TCPXCOMMENT : 我应该期望这里走TCPX_PTR_CUDA
         bytes = gpudirectTCPXRecv(fd_data->fd, t->data, t->size, t->offset, t->pipe, t->request_offset,
                               user_buffer_count);
       }
@@ -171,6 +172,7 @@ static int taskProgress(struct tcpxFdData* fd_data, struct tcpxTask* t, int* use
         // LL
         bytes = send(fd_data->fd, data + t->offset, s, flags);
       } else {
+        //TCPXCOMMENT : 我应该期望这里走TCPX_PTR_CUDA
         bytes = gpudirectTCPXPostSend(fd_data->fd, t->r->gpu_mem_fd,
                                   t->size, t->offset, t->page_off,
                                   t->r->gpu_mem_off, t->pipe->buf);
@@ -775,7 +777,7 @@ tcpxResult_t tcpxAccept_v5(void* listenComm, void** recvComm, devNetDeviceHandle
 
 tcpxResult_t tcpxRegMr(void* ocomm, void* data, int size, int type,
                                 void** mhandle) {
-  // INFO(TCPX_NET, "tcpxRegMr, data %p, %d, type %s", data, size, type == TCPX_PTR_CUDA ? "cuda" : type == TCPX_PTR_HOST ? "host" : "unknown");
+  printf("tcpxRegMr, data %p, %d, type %s\n", data, size, type == TCPX_PTR_CUDA ? "cuda" : type == TCPX_PTR_HOST ? "host" : "unknown");
 
   struct tcpxComm* comm = static_cast<tcpxComm*>(ocomm);
   if (comm == nullptr) {
@@ -794,6 +796,7 @@ tcpxResult_t tcpxRegMr(void* ocomm, void* data, int size, int type,
       break;
     }
     case TCPX_PTR_CUDA: {
+      //TCPXCOMMENT : 我应该期望这里走TCPX_PTR_CUDA
       if (kUseDmaBuf) {
         if ((uint64_t) data % PAGE_SIZE != 0) {
           WARN("data not aligned: %p vs 0x%012lu", data, PAGE_SIZE);
@@ -905,6 +908,7 @@ tcpxResult_t tcpxIsend_v5(void* sendComm, void* data, int size,
   struct tcpxComm* comm =
       static_cast<struct tcpxComm*>(sendComm);
   struct tcpxMemHandle* memhandle = static_cast<tcpxMemHandle*>(mhandle);
+  printf("tcpxIsend_v5, comm %p, data %p, size %d, tag %d, mhandle->mem_type %s, request %p\n", comm, data, size, tag, memhandle->mem_type == TCPX_PTR_CUDA ? "cuda" : "host", request);
 
   if (comm->conn_state == CONN_FAILED) {
     return tcpxInternalError;
@@ -930,6 +934,7 @@ tcpxResult_t tcpxIrecv_v5(void* recvComm, int n, void** data,
       static_cast<struct tcpxComm*>(recvComm);
   if (n != 1) return tcpxInternalError;
   struct tcpxMemHandle *memhandle = static_cast<tcpxMemHandle*>(mhandles[0]);
+  printf("tcpxIrecv_v5, n %d, data %p, sizes %p, tags %p, mhandles->mem_type %s, request %p\n", n, data, sizes, tags, memhandle->mem_type == TCPX_PTR_CUDA ? "cuda" : "host", request);
 
   if (comm->conn_state == CONN_FAILED) {
     return tcpxInternalError;

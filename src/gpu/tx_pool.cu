@@ -22,6 +22,14 @@
 #include <string.h>
 #include <sys/ioctl.h>
 #include <unistd.h>
+//TCPXMODIFIED : 我需要一个函数来获取ifindex
+#include <dirent.h>
+#include <net/if.h>
+//TCPXMODIFIED : 我需要头文件支持bind_txq
+extern "C"{
+  #include "devmemtcp/netdev-user.h"
+  #include "devmemtcp/ynl.h"
+}
 
 #include "common.h"
 #include "debug1.h"
@@ -101,8 +109,90 @@ struct dma_buf_create_pages_info {
 #define DMA_BUF_CREATE_PAGES _IOW(DMA_BUF_BASE, 2, struct dma_buf_create_pages_info)
 TCPX_PARAM(RegDmabufUseInternalApi, "GPUDIRECTTCPX_REG_DMABUF_USE_INTERNAL_API", 0);
 
+//TCPXMODIFIED : 我需要一个函数来获取ifindex
+//TCPXTODO : 后序改成通过环境变量ifname来获取ifindex
+static int get_ifindex_from_pci(const char* pci_addr) {
+  char path[256];
+#define IF_NAMESIZE 16
+  char ifname[IF_NAMESIZE];
+  DIR *dir;
+  struct dirent *entry;
+  int ifindex = -1;
+
+  // 构建sysfs路径
+  snprintf(path, sizeof(path), "/sys/bus/pci/devices/%s/net", pci_addr);
+  
+  dir = opendir(path);
+  if (!dir) {
+    WARN("Failed to open directory %s: %s", path, strerror(errno));
+    return -1;
+  }
+
+  // 读取net目录下的第一个接口名称
+  while ((entry = readdir(dir)) != NULL) {
+    if (entry->d_name[0] != '.') {
+      strncpy(ifname, entry->d_name, IF_NAMESIZE);
+      ifindex = if_nametoindex(ifname);
+      break;
+    }
+  }
+
+  closedir(dir);
+  return ifindex;
+}
+
+//TCPXMODIFIED : 从ncdevmem.c移植过来的bind_tx_queue
+static int bind_tx_queue(unsigned int ifindex, unsigned int dmabuf_fd,
+                        struct ynl_sock **ys)
+{
+    struct netdev_bind_tx_req *req = NULL;
+    struct netdev_bind_tx_rsp *rsp = NULL;
+    struct ynl_error yerr;
+    int ret = -1;
+    uint32_t tx_dmabuf_id;
+
+    *ys = ynl_sock_create(&ynl_netdev_family, &yerr);
+    if (!*ys) {
+        WARN("YNL: %s", yerr.msg);
+        return -1;
+    }
+
+    req = netdev_bind_tx_req_alloc();
+    netdev_bind_tx_req_set_ifindex(req, ifindex);
+    netdev_bind_tx_req_set_fd(req, dmabuf_fd);
+
+    rsp = netdev_bind_tx(*ys, req);
+    if (!rsp) {
+        WARN("netdev_bind_tx failed");
+        goto err_close;
+    }
+
+    if (!rsp->_present.id) {
+        WARN("id not present");
+        goto err_close;
+    }
+
+    printf("got dmabuf id = %d\n", rsp->id);
+    tx_dmabuf_id = rsp->id;
+    ret = 0;
+
+err_close:
+    if (ret < 0) {
+        WARN("YNL failed: %s", (*ys)->err.msg);
+    }
+    netdev_bind_tx_req_free(req);
+    netdev_bind_tx_rsp_free(rsp);
+    if (ret < 0) {
+        ynl_sock_destroy(*ys);
+        *ys = NULL;
+    }
+    return ret;
+}
+
 int get_gpumem_dmabuf_pages_fd(char* gpu_pci_addr, char* nic_pci_addr, CUdeviceptr gpu_mem, size_t gpu_mem_sz, int* dma_buf_fd) {
   int err, ret, fd;
+  //TCPXMODIFIED : 我需要一个ys来绑定txq
+  struct ynl_sock *ys = NULL;
 
   if (TCPX_GET_PARAM(RegDmabufUseInternalApi) == 0) {
     CUresult cu_ret;
@@ -164,7 +254,10 @@ int get_gpumem_dmabuf_pages_fd(char* gpu_pci_addr, char* nic_pci_addr, CUdevicep
     goto err_close_dmabuf;
   }
 
-  ret = ioctl(*dma_buf_fd, DMA_BUF_CREATE_PAGES, &info);
+  //TCPXMODIFIED : 替换成ynl的bind_txq
+  // ret = ioctl(*dma_buf_fd, DMA_BUF_CREATE_PAGES, &info);
+  ret = bind_tx_queue(get_ifindex_from_pci(nic_pci_addr), *dma_buf_fd, &ys);
+  printf("nic_pci_addr %s, ifindex %d\n", nic_pci_addr, get_ifindex_from_pci(nic_pci_addr));
   if (ret < 0) {
     perror("ioctl get dma_buf frags");
     err = -EIO;

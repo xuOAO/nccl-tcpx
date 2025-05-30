@@ -1,0 +1,369 @@
+# nThread 1 nGpus 1 minBytes 1048576 maxBytes 2097152 step: 2(factor) warmup iters: 5 iters: 20 agg iters: 1 validation: 0 graph: 0
+#
+# Using devices
+#  Rank  0 Group  0 Pid 407554 on       tcpx device  0 [0000:07:00] NVIDIA A10
+#  Rank  1 Group  0 Pid  82357 on       tcpx device  0 [0000:08:00] NVIDIA A10
+tcpx:407554:407554 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to enp1s0
+tcpx:407554:407554 [0] NCCL INFO Bootstrap: Using enp1s0:192.168.122.217<0>
+tcpx:407554:407554 [0] NCCL INFO cudaDriverVersion 12090
+tcpx:407554:407554 [0] NCCL INFO NCCL version 2.24.3+cuda12.9
+tcpx:82357:82357 [0] NCCL INFO cudaDriverVersion 12090
+tcpx:82357:82357 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to enp1s0
+tcpx:82357:82357 [0] NCCL INFO Bootstrap: Using enp1s0:192.168.122.218<0>
+tcpx:82357:82357 [0] NCCL INFO NCCL version 2.24.3+cuda12.9
+tcpx:82357:82362 [0] NCCL INFO NET/Plugin: Failed to find ncclNetPlugin_v9 symbol.
+tcpx:82357:82362 [0] NCCL INFO NET/Plugin: Loaded net plugin GPUDirectTCPX_v7 (v7)
+tcpx:82357:82362 [0] NCCL INFO NET/Plugin: Failed to find ncclCollNetPlugin_v9 symbol.
+tcpx:82357:82362 [0] NCCL INFO NET/Plugin: Failed to find ncclCollNetPlugin symbol (>= v5). ncclCollNetPlugin symbols v4 and lower are not supported.
+load plugin successfully
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : GPUDirectTCPX enable: 1
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX initialization start
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : inline threshold: 0
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : dynamic chunk size: 0
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : enable thread spin: 0
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : min zcopy size: 0
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : use dmabuf -2 invalid, restore to default.
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : use dmabuf: 1
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : nsocks per thread -2 invalid, restore to default.
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : nsocks per thread: 1
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : nthreads -2 invalid, restore to default.
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : nthreads: 1
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : connection retry count -2 invalid, restore to default.
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : connection retry count: 3
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : receiver sync: 0
+tcpx:82357:82362 [0] NCCL INFO NCCL_GPUDIRECTTCPX_FORCE_ACK set by environment to 0.
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : enable quick ack: 0
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : tx completion nanosleep: 0
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : timeout report threshold in nanos -2 invalid, restore to default.
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : timeout report threshold in nanos: 10000000000
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : timeout report frequency in nanos -2 invalid, restore to default.
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : timeout report frequency in nanos: 30000000000
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : spin wait connect -2 invalid, restore to default.
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : spin wait connect: 1
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : log stats to stdout: 0
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : enable task level stats: 0
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : enable request level stats: 0
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : enable exporter to export stats to file: 0
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : enables sampling of telemetry, higher the value lesser the samples collected: 1
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : length of each log line exporter from telemetry: 256
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : enable reporting workload's lifecycle to RxDM: 0
+tcpx:82357:82362 [0] NCCL INFO TX_COMP slowness: detection 1 report 1
+tcpx:82357:82362 [0] NCCL INFO SENDRECV slowness: detection 1 report 1
+tcpx:82357:82362 [0] NCCL INFO RX_CTRL slowness: detection 1 report 1
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : use primary cuda ctx: 1
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : unix client prefix /run/tcpx
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX/CUDA : cuDevices count 1
+tcpx:82357:82362 [0] NCCL INFO Found interface lo:127.0.0.1<0>
+tcpx:82357:82362 [0] NCCL INFO Found interface enp1s0:192.168.122.218<0>
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : Using ctrl socket on enp1s0, 192.168.122.218<0>
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : Using ctrl [ctrl]enp1s0:192.168.122.218<0>
+tcpx:82357:82362 [0] NCCL INFO NET_GPUDIRECTTCPX_SOCKET_IFNAME set by environment to eth0
+tcpx:82357:82362 [0] NCCL INFO Found interface lo:127.0.0.1<0>
+tcpx:82357:82362 [0] NCCL INFO Found interface enp1s0:192.168.122.218<0>
+tcpx:82357:82362 [0] NCCL INFO Found interface eth0:192.168.1.210<0>
+tcpx:82357:82362 [0] NCCL INFO Found interface lo:::1<0>
+tcpx:82357:82362 [0] NCCL INFO Found interface enp1s0:fe80::5054:ff:fefe:9e9d%enp1s0<0>
+tcpx:82357:82362 [0] NCCL INFO Found interface eth0:fe80::262:bff:fe15:78e0%eth0<0>
+tcpx:82357:82362 [0] NCCL INFO set up 0, eth0, pci_path /sys/devices/pci0000:00/0000:00:02.6/0000:07:00.0
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX : Using [0]eth0:192.168.1.210<0>
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX total number of cpus: 36
+open fname: /sys/class/net/eth0/device/numa_node
+tcpx:82357:82362 [0] NCCL INFO TCPX_GPUDIRECTTCPX_TX_BINDINGS (null)
+tcpx:82357:82362 [0] NCCL INFO TCPX_GPUDIRECTTCPX_RX_BINDINGS (null)
+tcpx:82357:82362 [0] NCCL INFO TCPX_GPUDIRECTTCPX_TX_IRQ_BINDINGS (null)
+tcpx:82357:82362 [0] NCCL INFO TCPX_GPUDIRECTTCPX_RX_IRQ_BINDINGS (null)
+tcpx:82357:82362 [0] NCCL INFO TPCX_GPUDIRECTTCPX_SCHED_ALG unset. Using RR by default
+tcpx:82357:82362 [0] NCCL INFO TCPX_GPUDIRECTTCPX_SCHED_ALG RR
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX plugin initialized
+tcpx:82357:82362 [0] NCCL INFO NET/GPUDirectTCPX ver. 3.1.9.
+tcpx:82357:82362 [0] NCCL INFO props: netDeviceType 1, netDeviceVersion 7
+tcpx:82357:82362 [0] NCCL INFO Using NCCL_NET_DEVICE_UNPACK net plugin version 7
+tcpx:82357:82362 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so.
+tcpx:82357:82362 [0] NCCL INFO Using network GPUDirectTCPX_v7
+tcpx:82357:82362 [0] NCCL INFO ncclCommInitRank comm 0x5d19f4a2ba90 rank 1 nranks 2 cudaDev 0 nvmlDev 0 busId 8000 commId 0xd93df97e1a22d1a - Init START
+tcpx:407554:407560 [0] NCCL INFO NET/Plugin: Failed to find ncclNetPlugin_v9 symbol.
+tcpx:407554:407560 [0] NCCL INFO NET/Plugin: Loaded net plugin GPUDirectTCPX_v7 (v7)
+tcpx:407554:407560 [0] NCCL INFO NET/Plugin: Failed to find ncclCollNetPlugin_v9 symbol.
+tcpx:407554:407560 [0] NCCL INFO NET/Plugin: Failed to find ncclCollNetPlugin symbol (>= v5). ncclCollNetPlugin symbols v4 and lower are not supported.
+load plugin successfully
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : GPUDirectTCPX enable: 1
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX initialization start
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : inline threshold: 0
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : dynamic chunk size: 0
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : enable thread spin: 0
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : min zcopy size: 0
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : use dmabuf -2 invalid, restore to default.
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : use dmabuf: 1
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : nsocks per thread -2 invalid, restore to default.
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : nsocks per thread: 1
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : nthreads -2 invalid, restore to default.
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : nthreads: 1
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : connection retry count -2 invalid, restore to default.
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : connection retry count: 3
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : receiver sync: 0
+tcpx:407554:407560 [0] NCCL INFO NCCL_GPUDIRECTTCPX_FORCE_ACK set by environment to 0.
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : enable quick ack: 0
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : tx completion nanosleep: 0
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : timeout report threshold in nanos -2 invalid, restore to default.
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : timeout report threshold in nanos: 10000000000
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : timeout report frequency in nanos -2 invalid, restore to default.
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : timeout report frequency in nanos: 30000000000
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : spin wait connect -2 invalid, restore to default.
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : spin wait connect: 1
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : log stats to stdout: 0
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : enable task level stats: 0
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : enable request level stats: 0
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : enable exporter to export stats to file: 0
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : enables sampling of telemetry, higher the value lesser the samples collected: 1
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : length of each log line exporter from telemetry: 256
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : enable reporting workload's lifecycle to RxDM: 0
+tcpx:407554:407560 [0] NCCL INFO TX_COMP slowness: detection 1 report 1
+tcpx:407554:407560 [0] NCCL INFO SENDRECV slowness: detection 1 report 1
+tcpx:407554:407560 [0] NCCL INFO RX_CTRL slowness: detection 1 report 1
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : use primary cuda ctx: 1
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : unix client prefix /run/tcpx
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX/CUDA : cuDevices count 1
+tcpx:407554:407560 [0] NCCL INFO Found interface lo:127.0.0.1<0>
+tcpx:407554:407560 [0] NCCL INFO Found interface enp1s0:192.168.122.217<0>
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : Using ctrl socket on enp1s0, 192.168.122.217<0>
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : Using ctrl [ctrl]enp1s0:192.168.122.217<0>
+tcpx:407554:407560 [0] NCCL INFO NET_GPUDIRECTTCPX_SOCKET_IFNAME set by environment to eth0
+tcpx:407554:407560 [0] NCCL INFO Found interface lo:127.0.0.1<0>
+tcpx:407554:407560 [0] NCCL INFO Found interface enp1s0:192.168.122.217<0>
+tcpx:407554:407560 [0] NCCL INFO Found interface eth0:192.168.1.209<0>
+tcpx:407554:407560 [0] NCCL INFO Found interface lo:::1<0>
+tcpx:407554:407560 [0] NCCL INFO Found interface enp1s0:fe80::5054:ff:fe74:5f5%enp1s0<0>
+tcpx:407554:407560 [0] NCCL INFO Found interface eth0:fe80::3aba:b0ff:fe2f:f336%eth0<0>
+tcpx:407554:407560 [0] NCCL INFO set up 0, eth0, pci_path /sys/devices/pci0000:00/0000:00:03.0/0000:09:00.0
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX : Using [0]eth0:192.168.1.209<0>
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX total number of cpus: 36
+open fname: /sys/class/net/eth0/device/numa_node
+tcpx:407554:407560 [0] NCCL INFO TCPX_GPUDIRECTTCPX_TX_BINDINGS (null)
+tcpx:407554:407560 [0] NCCL INFO TCPX_GPUDIRECTTCPX_RX_BINDINGS (null)
+tcpx:407554:407560 [0] NCCL INFO TCPX_GPUDIRECTTCPX_TX_IRQ_BINDINGS (null)
+tcpx:407554:407560 [0] NCCL INFO TCPX_GPUDIRECTTCPX_RX_IRQ_BINDINGS (null)
+tcpx:407554:407560 [0] NCCL INFO TPCX_GPUDIRECTTCPX_SCHED_ALG unset. Using RR by default
+tcpx:407554:407560 [0] NCCL INFO TCPX_GPUDIRECTTCPX_SCHED_ALG RR
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX plugin initialized
+tcpx:407554:407560 [0] NCCL INFO NET/GPUDirectTCPX ver. 3.1.9.
+tcpx:407554:407560 [0] NCCL INFO props: netDeviceType 1, netDeviceVersion 7
+tcpx:407554:407560 [0] NCCL INFO Using NCCL_NET_DEVICE_UNPACK net plugin version 7
+tcpx:407554:407560 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so.
+tcpx:407554:407560 [0] NCCL INFO Using network GPUDirectTCPX_v7
+tcpx:407554:407560 [0] NCCL INFO ncclCommInitRank comm 0x5cb1168fee90 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId 7000 commId 0xd93df97e1a22d1a - Init START
+tcpx:82357:82362 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+tcpx:407554:407560 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+tcpx:407554:407560 [0] NCCL INFO Bootstrap timings total 0.025648 (create 0.000042, send 0.003832, recv 0.003534, ring 0.000188, delay 0.000000)
+tcpx:82357:82362 [0] NCCL INFO Bootstrap timings total 0.059442 (create 0.000036, send 0.000298, recv 0.040949, ring 0.004526, delay 0.000000)
+tcpx:82357:82362 [0] NCCL INFO props: netDeviceType 1, netDeviceVersion 7
+tcpx:407554:407560 [0] NCCL INFO props: netDeviceType 1, netDeviceVersion 7
+tcpx:407554:407560 [0] NCCL INFO comm 0x5cb1168fee90 rank 0 nRanks 2 nNodes 2 localRanks 1 localRank 0 MNNVL 0
+tcpx:407554:407560 [0] NCCL INFO Channel 00/02 : 0 1
+tcpx:407554:407560 [0] NCCL INFO Channel 01/02 : 0 1
+tcpx:407554:407560 [0] NCCL INFO Trees [0] 1/-1/-1->0->-1 [1] -1/-1/-1->0->1
+tcpx:407554:407560 [0] NCCL INFO P2P Chunksize set to 131072
+tcpx:407554:407560 [0] NCCL INFO Check P2P Type intraNodeP2pSupport 0 directMode 0
+tcpx:82357:82362 [0] NCCL INFO comm 0x5d19f4a2ba90 rank 1 nRanks 2 nNodes 2 localRanks 1 localRank 0 MNNVL 0
+tcpx:82357:82362 [0] NCCL INFO Trees [0] -1/-1/-1->1->0 [1] 0/-1/-1->1->-1
+tcpx:82357:82362 [0] NCCL INFO P2P Chunksize set to 131072
+tcpx:82357:82364 [0] NCCL INFO [Proxy Service] Device 0 CPU core 0
+tcpx:82357:82365 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 0
+tcpx:407554:407560 [0] NCCL INFO NCCL_PROTO set by environment to SIMPLE
+tcpx:407554:407562 [0] NCCL INFO [Proxy Service] Device 0 CPU core 0
+tcpx:407554:407563 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 0
+tcpx:407554:407560 [0] NCCL INFO NCCL_ALGO set by environment to Ring
+tcpx:407554:407560 [0] NCCL INFO Enabled NCCL Func/Proto/Algo Matrix:
+     Function |       LL     LL128    Simple   |          Tree           Ring  CollNetDirect   CollNetChain           NVLS       NVLSTree            PAT  
+    Broadcast |        0         0         1   |             0              1              0              0              0              0              0  
+       Reduce |        0         0         1   |             0              1              0              0              0              0              0  
+    AllGather |        0         0         1   |             0              1              0              0              0              0              0  
+ReduceScatter |        0         0         1   |             0              1              0              0              0              0              0  
+    AllReduce |        0         0         1   |             0              1              0              0              0              0              0  
+
+tcpx:407554:407560 [0] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
+tcpx:407554:407560 [0] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 2 p2p channels per peer
+tcpx:82357:82362 [0] NCCL INFO NCCL_PROTO set by environment to SIMPLE
+tcpx:82357:82362 [0] NCCL INFO NCCL_ALGO set by environment to Ring
+tcpx:82357:82362 [0] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
+tcpx:82357:82362 [0] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 2 p2p channels per peer
+tcpx:407554:407560 [0] NCCL INFO CC Off, workFifoBytes 1048576
+tcpx:82357:82362 [0] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v4 symbol.
+tcpx:82357:82362 [0] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v3 symbol.
+tcpx:82357:82362 [0] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v2 symbol, using internal tuner instead.
+tcpx:82357:82362 [0] NCCL INFO ncclCommInitRank comm 0x5d19f4a2ba90 rank 1 nranks 2 cudaDev 0 nvmlDev 0 busId 8000 commId 0xd93df97e1a22d1a - Init COMPLETE
+tcpx:82357:82362 [0] NCCL INFO Init timings - ncclCommInitRank: rank 1 nranks 2 total 0.26 (kernels 0.16, alloc 0.02, bootstrap 0.06, allgathers 0.00, topo 0.01, graphs 0.00, connections 0.00, rest 0.00)
+tcpx:407554:407560 [0] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v4 symbol.
+tcpx:407554:407560 [0] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v3 symbol.
+tcpx:407554:407560 [0] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v2 symbol, using internal tuner instead.
+tcpx:407554:407560 [0] NCCL INFO ncclCommInitRank comm 0x5cb1168fee90 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId 7000 commId 0xd93df97e1a22d1a - Init COMPLETE
+tcpx:407554:407560 [0] NCCL INFO Init timings - ncclCommInitRank: rank 0 nranks 2 total 0.26 (kernels 0.20, alloc 0.03, bootstrap 0.03, allgathers 0.00, topo 0.01, graphs 0.00, connections 0.00, rest 0.00)
+#
+#                                                              out-of-place                       in-place          
+#       size         count      type   redop    root     time   algbw   busbw #wrong     time   algbw   busbw #wrong
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)            (us)  (GB/s)  (GB/s)       
+tcpx:407554:407564 [0] NCCL INFO NCCL_NET_GDR_LEVEL set by environment to PHB
+tcpx:407554:407564 [0] NCCL INFO props: netDeviceType 1, netDeviceVersion 7
+tcpx:82357:82366 [0] NCCL INFO NCCL_NET_GDR_LEVEL set by environment to PHB
+tcpx:82357:82366 [0] NCCL INFO props: netDeviceType 1, netDeviceVersion 7
+tcpx:82357:82367 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 0
+tcpx:82357:82364 [0] NCCL INFO props: netDeviceType 1, netDeviceVersion 7
+tcpx:82357:82364 [0] NCCL INFO NET/GPUDirectTCPX: Using 1 threads and 1 sockets per thread
+tcpx:82357:82364 [0] NCCL INFO NET/GPUDirectTCPX: cudaDev 0 listen port 55989, fd 74
+tcpx:82357:82366 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[0] [receive] via NET/GPUDirectTCPX_v7/0/GDRDMA
+tcpx:82357:82366 [0] NCCL INFO props: netDeviceType 1, netDeviceVersion 7
+tcpx:82357:82364 [0] NCCL INFO props: netDeviceType 1, netDeviceVersion 7
+tcpx:82357:82364 [0] NCCL INFO NET/GPUDirectTCPX: Using 1 threads and 1 sockets per thread
+tcpx:82357:82364 [0] NCCL INFO NET/GPUDirectTCPX: cudaDev 0 listen port 59145, fd 76
+tcpx:82357:82366 [0] NCCL INFO Channel 01/0 : 0[0] -> 1[0] [receive] via NET/GPUDirectTCPX_v7/0/GDRDMA
+tcpx:82357:82364 [0] NCCL INFO props: netDeviceType 1, netDeviceVersion 7
+tcpx:82357:82366 [0] NCCL INFO Channel 00/0 : 1[0] -> 0[0] [send] via NET/GPUDirectTCPX_v7/0/GDRDMA
+tcpx:82357:82364 [0] NCCL INFO props: netDeviceType 1, netDeviceVersion 7
+tcpx:82357:82366 [0] NCCL INFO Channel 01/0 : 1[0] -> 0[0] [send] via NET/GPUDirectTCPX_v7/0/GDRDMA
+tcpx:407554:407565 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 0
+tcpx:407554:407562 [0] NCCL INFO props: netDeviceType 1, netDeviceVersion 7
+tcpx:407554:407562 [0] NCCL INFO NET/GPUDirectTCPX: Using 1 threads and 1 sockets per thread
+tcpx:407554:407562 [0] NCCL INFO NET/GPUDirectTCPX: cudaDev 0 listen port 56187, fd 74
+tcpx:407554:407564 [0] NCCL INFO Channel 00/0 : 1[0] -> 0[0] [receive] via NET/GPUDirectTCPX_v7/0/GDRDMA
+tcpx:407554:407564 [0] NCCL INFO props: netDeviceType 1, netDeviceVersion 7
+tcpx:407554:407562 [0] NCCL INFO props: netDeviceType 1, netDeviceVersion 7
+tcpx:407554:407562 [0] NCCL INFO NET/GPUDirectTCPX: Using 1 threads and 1 sockets per thread
+tcpx:407554:407562 [0] NCCL INFO NET/GPUDirectTCPX: cudaDev 0 listen port 34497, fd 76
+tcpx:407554:407564 [0] NCCL INFO Channel 01/0 : 1[0] -> 0[0] [receive] via NET/GPUDirectTCPX_v7/0/GDRDMA
+tcpx:407554:407562 [0] NCCL INFO props: netDeviceType 1, netDeviceVersion 7
+tcpx:407554:407564 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[0] [send] via NET/GPUDirectTCPX_v7/0/GDRDMA
+tcpx:407554:407562 [0] NCCL INFO props: netDeviceType 1, netDeviceVersion 7
+tcpx:407554:407564 [0] NCCL INFO Channel 01/0 : 0[0] -> 1[0] [send] via NET/GPUDirectTCPX_v7/0/GDRDMA
+tcpx:82357:82368 [0] NCCL INFO NET/GPUDirectTCPX: connecting (1) through host
+tcpx:82357:82369 [0] NCCL INFO NET/GPUDirectTCPX: accepting (1) through host
+tcpx:82357:82370 [0] NCCL INFO NET/GPUDirectTCPX: connecting (1) through host
+tcpx:82357:82368 [0] NCCL INFO Connecting to socket 192.168.122.217<32865>
+tcpx:82357:82370 [0] NCCL INFO Connecting to socket 192.168.122.217<37867>
+tcpx:82357:82371 [0] NCCL INFO NET/GPUDirectTCPX: accepting (1) through host
+tcpx:407554:407566 [0] NCCL INFO NET/GPUDirectTCPX: connecting (1) through host
+tcpx:407554:407566 [0] NCCL INFO Connecting to socket 192.168.122.218<58459>
+tcpx:407554:407568 [0] NCCL INFO NET/GPUDirectTCPX: connecting (1) through host
+tcpx:407554:407568 [0] NCCL INFO Connecting to socket 192.168.122.218<50479>
+tcpx:407554:407569 [0] NCCL INFO NET/GPUDirectTCPX: accepting (1) through host
+tcpx:407554:407567 [0] NCCL INFO NET/GPUDirectTCPX: accepting (1) through host
+tcpx:407554:407569 [0] NCCL INFO NET/GPUDirectTCPX: accepted  (1) [2460626156345085756:192.168.122.217<37867><-192.168.122.218<58099> rx] through host, fd 80 cpu 20 napi_id 8193
+tcpx:407554:407567 [0] NCCL INFO NET/GPUDirectTCPX: accepted  (1) [12823446767036518799:192.168.122.217<32865><-192.168.122.218<52449> rx] through host, fd 81 cpu 20 napi_id 8193
+tcpx:82357:82370 [0] NCCL INFO NET/GPUDirectTCPX: connected  (1) [7937477956326502367:192.168.122.218<58099>->192.168.122.217<37867> tx] through host (no flow steering), fd 79 cpu 20 napi_id 8193
+tcpx:82357:82368 [0] NCCL INFO NET/GPUDirectTCPX: connected  (1) [17632387190327625983:192.168.122.218<52449>->192.168.122.217<32865> tx] through host (no flow steering), fd 80 cpu 20 napi_id 8193
+tcpx:407554:407568 [0] NCCL INFO NET/GPUDirectTCPX: connected  (1) [10259599240234643548:192.168.122.217<49623>->192.168.122.218<50479> tx] through host (no flow steering), fd 79 cpu 20 napi_id 8193
+tcpx:407554:407566 [0] NCCL INFO NET/GPUDirectTCPX: connected  (1) [11620088866279504576:192.168.122.217<50071>->192.168.122.218<58459> tx] through host (no flow steering), fd 78 cpu 20 napi_id 8193
+tcpx:82357:82371 [0] NCCL INFO NET/GPUDirectTCPX: accepted  (1) [14429105250460919798:192.168.122.218<50479><-192.168.122.217<49623> rx] through host, fd 81 cpu 20 napi_id 8193
+tcpx:82357:82369 [0] NCCL INFO NET/GPUDirectTCPX: accepted  (1) [5027482183048126851:192.168.122.218<58459><-192.168.122.217<50071> rx] through host, fd 78 cpu 20 napi_id 8193
+tcpx:407554:407569 [0] NCCL INFO NET/GPUDirectTCPX: accepting (0) through cuda
+tcpx:407554:407567 [0] NCCL INFO NET/GPUDirectTCPX: accepting (0) through cuda
+tcpx:407554:407568 [0] NCCL INFO NET/GPUDirectTCPX: connecting (0) through cuda
+tcpx:407554:407566 [0] NCCL INFO NET/GPUDirectTCPX: connecting (0) through cuda
+tcpx:82357:82370 [0] NCCL INFO NET/GPUDirectTCPX: connecting (0) through cuda
+tcpx:82357:82370 [0] NCCL INFO Connecting to socket 192.168.1.209<34497>
+tcpx:407554:407566 [0] NCCL INFO Connecting to socket 192.168.1.210<55989>
+tcpx:407554:407568 [0] NCCL INFO Connecting to socket 192.168.1.210<59145>
+tcpx:82357:82368 [0] NCCL INFO NET/GPUDirectTCPX: connecting (0) through cuda
+tcpx:82357:82368 [0] NCCL INFO Connecting to socket 192.168.1.209<56187>
+tcpx:82357:82371 [0] NCCL INFO NET/GPUDirectTCPX: accepting (0) through cuda
+tcpx:82357:82369 [0] NCCL INFO NET/GPUDirectTCPX: accepting (0) through cuda
+tcpx:407554:407568 [0] NCCL INFO NET/GPUDirectTCPX: connected  (0) [9843516726051372411:192.168.1.209<60871>->192.168.1.210<59145> tx] through cuda (no flow steering), fd 84 cpu 2 napi_id 8200
+tcpx:407554:407568 [0] NCCL INFO NET/GPUDirectTCPX: Connected 1 socks
+resources->useGdr 1
+line 830, regMr, data 0x7e56caf00600, 524288, type host
+tcpxRegMr, data 0x7e56caf00600, 524288, type host
+line 830, regMr, data 0x7e56c0000000, 4915200, type cuda
+tcpxRegMr, data 0x7e56c0000000, 4915200, type cuda
+tcpx:407554:407562 [0] NCCL INFO NET/GPUDirectTCPX: Registered dmabuf region 0x7e56c0000000 of 4915200 Bytes
+tcpx:82357:82371 [0] NCCL INFO NET/GPUDirectTCPX: accepted  (0) [5574239759051620757:192.168.1.210<59145><-192.168.1.209<60871> rx] through cuda, fd 84 cpu 7 napi_id 8205
+tcpx:82357:82371 [0] NCCL INFO NET/GPUDirectTCPX: Accepted 1 socks
+tcpx:82357:82371 [0] NCCL INFO NCCL_GPUDIRECTTCPX_PROGRAM_FLOW_STEERING_WAIT_MICROS set by environment to 50000.
+got dmabuf id = 71
+nic_pci_addr 0000:09:00.0, ifindex 3
+line 830, regMr, data 0x7e56c04b0000, 4194304, type cuda
+tcpxRegMr, data 0x7e56c04b0000, 4194304, type cuda
+tcpx:407554:407562 [0] NCCL INFO NET/GPUDirectTCPX: Registered dmabuf region 0x7e56c04b0000 of 4194304 Bytes
+got dmabuf id = 72
+nic_pci_addr 0000:09:00.0, ifindex 3
+tcpx:82357:82368 [0] NCCL INFO NET/GPUDirectTCPX: connected  (0) [599020622396816347:192.168.1.210<46973>->192.168.1.209<56187> tx] through cuda (no flow steering), fd 83 cpu 5 napi_id 8203
+tcpx:82357:82368 [0] NCCL INFO NET/GPUDirectTCPX: Connected 1 socks
+tcpx:407554:407566 [0] NCCL INFO NET/GPUDirectTCPX: connected  (0) [13401254038294968746:192.168.1.209<36157>->192.168.1.210<55989> tx] through cuda (no flow steering), fd 85 cpu 3 napi_id 8201
+tcpx:82357:82370 [0] NCCL INFO NET/GPUDirectTCPX: connected  (0) [1154161914270743759:192.168.1.210<56933>->192.168.1.209<34497> tx] through cuda (no flow steering), fd 82 cpu 32 napi_id 8194
+tcpx:82357:82370 [0] NCCL INFO NET/GPUDirectTCPX: Connected 1 socks
+tcpx:407554:407566 [0] NCCL INFO NET/GPUDirectTCPX: Connected 1 socks
+tcpx:407554:407569 [0] NCCL INFO NET/GPUDirectTCPX: accepted  (0) [11036018752384293213:192.168.1.209<34497><-192.168.1.210<56933> rx] through cuda, fd 82 cpu 12 napi_id 8210
+tcpx:407554:407569 [0] NCCL INFO NET/GPUDirectTCPX: Accepted 1 socks
+tcpx:407554:407569 [0] NCCL INFO NCCL_GPUDIRECTTCPX_PROGRAM_FLOW_STEERING_WAIT_MICROS set by environment to 50000.
+tcpx:82357:82369 [0] NCCL INFO NET/GPUDirectTCPX: accepted  (0) [1996018450147023999:192.168.1.210<55989><-192.168.1.209<36157> rx] through cuda, fd 85 cpu 33 napi_id 8195
+tcpx:82357:82369 [0] NCCL INFO NET/GPUDirectTCPX: Accepted 1 socks
+resources->useGdr 1
+tcpx:82357:82364 [0] NCCL INFO NET/GPUDirectTCPX: Registered dmabuf region 0x7acb8e000000 of 4915200 Bytes
+
+tcpx:82357:82364 [0] tcpxResult_t gpu_tx_reg_mr(void*, void**, int*, char*, void*, size_t):237 NCCL WARN gpu_tx_reg_mr failed -5
+tcpx:82357:82364 [0] NCCL INFO TCPXCHECK /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/net_tcpx.cc:805 -> 3
+tcpx:82357:82364 [0] NCCL INFO transport/net.cc:829 -> 3
+tcpx:82357:82366 [0] NCCL INFO transport.cc:194 -> 3
+tcpx:82357:82366 [0] NCCL INFO transport/generic.cc:19 -> 3
+tcpx:82357:82366 [0] NCCL INFO group.cc:148 -> 3
+tcpx:82357:82366 [0] NCCL INFO group.cc:75 -> 3 [Async thread]
+tcpx:82357:82357 [0] NCCL INFO group.cc:454 -> 3
+tcpx:82357:82357 [0] NCCL INFO group.cc:573 -> 3
+tcpx:82357:82357 [0] NCCL INFO enqueue.cc:2219 -> 3
+tcpx: Test NCCL failure all_reduce.cu:44 'internal error - please report this issue to the NCCL developers / '
+ .. tcpx pid 82357: Test failure common.cu:398
+ .. tcpx pid 82357: Test failure common.cu:607
+ .. tcpx pid 82357: Test failure all_reduce.cu:90
+ .. tcpx pid 82357: Test failure common.cu:640
+ .. tcpx pid 82357: Test failure common.cu:1170
+ .. tcpx pid 82357: Test failure common.cu:915
+tcpx:407554:407567 [0] NCCL INFO NET/GPUDirectTCPX: accepted  (0) [9388769275967643402:192.168.1.209<56187><-192.168.1.210<46973> rx] through cuda, fd 83 cpu 4 napi_id 8202
+tcpx:407554:407567 [0] NCCL INFO NET/GPUDirectTCPX: Accepted 1 socks
+line 830, regMr, data 0x7e56c1400000, 524288, type host
+tcpxRegMr, data 0x7e56c1400000, 524288, type host
+line 830, regMr, data 0x7e56c0a00000, 4915200, type cuda
+tcpxRegMr, data 0x7e56c0a00000, 4915200, type cuda
+tcpx:407554:407562 [0] NCCL INFO NET/GPUDirectTCPX: Registered dmabuf region 0x7e56c0a00000 of 4915200 Bytes
+got dmabuf id = 73
+nic_pci_addr 0000:09:00.0, ifindex 3
+line 830, regMr, data 0x7e56c0eb0000, 4194304, type cuda
+tcpxRegMr, data 0x7e56c0eb0000, 4194304, type cuda
+tcpx:407554:407562 [0] NCCL INFO NET/GPUDirectTCPX: Registered dmabuf region 0x7e56c0eb0000 of 4194304 Bytes
+got dmabuf id = 74
+nic_pci_addr 0000:09:00.0, ifindex 3
+tcpx:407554:407562 [0] NCCL INFO comm 0x7e5698069810, GetDeviceHandle, passive 1
+tcpx:407554:407562 [0] NCCL INFO comm 0x7e5698069810, GetDeviceHandle 0x7e5698016d40
+line 975, regMr, data 0x7e56c1c00000, 524288, type cuda
+tcpxRegMr, data 0x7e56c1c00000, 524288, type cuda
+tcpx:407554:407562 [0] NCCL INFO NET/GPUDirectTCPX: Registered dmabuf region 0x7e56c1c00000 of 524288 Bytes
+got dmabuf id = 75
+nic_pci_addr 0000:09:00.0, ifindex 3
+line 975, regMr, data 0x7e56c1c80000, 4915200, type cuda
+tcpxRegMr, data 0x7e56c1c80000, 4915200, type cuda
+tcpx:407554:407562 [0] NCCL INFO NET/GPUDirectTCPX: Registered dmabuf region 0x7e56c1c80000 of 4915200 Bytes
+got dmabuf id = 76
+nic_pci_addr 0000:09:00.0, ifindex 3
+line 975, regMr, data 0x7e56c2130000, 4194304, type cuda
+tcpxRegMr, data 0x7e56c2130000, 4194304, type cuda
+tcpx:407554:407562 [0] NCCL INFO NET/GPUDirectTCPX: Registered dmabuf region 0x7e56c2130000 of 4194304 Bytes
+got dmabuf id = 77
+nic_pci_addr 0000:09:00.0, ifindex 3
+tcpx:407554:407562 [0] NCCL INFO comm 0x7e5698033980, GetDeviceHandle, passive 1
+tcpx:407554:407562 [0] NCCL INFO comm 0x7e5698033980, GetDeviceHandle 0x7e5698004b20
+line 975, regMr, data 0x7e56c2a00000, 524288, type cuda
+tcpxRegMr, data 0x7e56c2a00000, 524288, type cuda
+tcpx:407554:407562 [0] NCCL INFO NET/GPUDirectTCPX: Registered dmabuf region 0x7e56c2a00000 of 524288 Bytes
+got dmabuf id = 78
+nic_pci_addr 0000:09:00.0, ifindex 3
+line 975, regMr, data 0x7e56c2a80000, 4915200, type cuda
+tcpxRegMr, data 0x7e56c2a80000, 4915200, type cuda
+tcpx:407554:407562 [0] NCCL INFO NET/GPUDirectTCPX: Registered dmabuf region 0x7e56c2a80000 of 4915200 Bytes
+got dmabuf id = 79
+nic_pci_addr 0000:09:00.0, ifindex 3
+line 975, regMr, data 0x7e56c2f30000, 4194304, type cuda
+tcpxRegMr, data 0x7e56c2f30000, 4194304, type cuda
+tcpx:407554:407562 [0] NCCL INFO NET/GPUDirectTCPX: Registered dmabuf region 0x7e56c2f30000 of 4194304 Bytes
+got dmabuf id = 80
+nic_pci_addr 0000:09:00.0, ifindex 3
+tcpx:407554:407564 [0] NCCL INFO socketPollConnect: connect returned Connection refused, retrying (1/34) after sleep for 100 msec
+tcpx:407554:407564 [0] NCCL INFO socketPollConnect: connect returned Connection refused, retrying (2/34) after sleep for 200 msec
+tcpx:407554:407564 [0] NCCL INFO socketPollConnect: connect returned Connection refused, retrying (3/34) after sleep for 300 msec
+tcpx:407554:407564 [0] NCCL INFO socketPollConnect: connect returned Connection refused, retrying (4/34) after sleep for 400 msec
+tcpx:407554:407564 [0] NCCL INFO socketPollConnect: connect returned Connection refused, retrying (5/34) after sleep for 500 msec

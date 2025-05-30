@@ -59,11 +59,13 @@ target_link_libraries(net_gpudirecttcpx_pools_lib
     net_gpudirecttcpx_rxbufmgrclient_lib 
   PRIVATE 
     CUDA::cuda_driver
+  ${CMAKE_SOURCE_DIR}/src/devmemtcp/libynl.a
 )
 
 target_include_directories(net_gpudirecttcpx_pools_lib
   PRIVATE
     ${NET_GPUDIRECTTCPX_FLAGS_PATH}
+    ${CMAKE_SOURCE_DIR}/src/devmemtcp
 )
 
 target_include_directories(net_gpudirecttcpx_pools_lib 

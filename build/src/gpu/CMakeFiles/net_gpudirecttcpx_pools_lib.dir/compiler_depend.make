@@ -588,6 +588,9 @@ src/gpu/CMakeFiles/net_gpudirecttcpx_pools_lib.dir/tx_pool.cu.o: /home/tcpx/nccl
   /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl/debug.h \
   /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/nccl/param.h \
   /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/adapter/param1.h \
+  /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devmemtcp/netdev-user.h \
+  /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devmemtcp/ynl-priv.h \
+  /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devmemtcp/ynl.h \
   /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/macro.h \
   /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu/common.h \
   /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu/tx_pool.h \
@@ -603,6 +606,8 @@ src/gpu/CMakeFiles/net_gpudirecttcpx_pools_lib.dir/tx_pool.cu.o: /home/tcpx/nccl
   /usr/include/asm-generic/ioctl.h \
   /usr/include/asm-generic/ioctls.h \
   /usr/include/asm-generic/posix_types.h \
+  /usr/include/asm-generic/socket.h \
+  /usr/include/asm-generic/sockios.h \
   /usr/include/asm-generic/types.h \
   /usr/include/assert.h \
   /usr/include/c++/13/backward/auto_ptr.h \
@@ -692,6 +697,7 @@ src/gpu/CMakeFiles/net_gpudirecttcpx_pools_lib.dir/tx_pool.cu.o: /home/tcpx/nccl
   /usr/include/c++/13/typeinfo \
   /usr/include/c++/13/utility \
   /usr/include/ctype.h \
+  /usr/include/dirent.h \
   /usr/include/endian.h \
   /usr/include/errno.h \
   /usr/include/fcntl.h \
@@ -699,14 +705,20 @@ src/gpu/CMakeFiles/net_gpudirecttcpx_pools_lib.dir/tx_pool.cu.o: /home/tcpx/nccl
   /usr/include/features.h \
   /usr/include/limits.h \
   /usr/include/linux/close_range.h \
+  /usr/include/linux/const.h \
   /usr/include/linux/errno.h \
   /usr/include/linux/falloc.h \
+  /usr/include/linux/genetlink.h \
   /usr/include/linux/ioctl.h \
   /usr/include/linux/limits.h \
+  /usr/include/linux/netdev.h \
+  /usr/include/linux/netlink.h \
   /usr/include/linux/posix_types.h \
+  /usr/include/linux/socket.h \
   /usr/include/linux/stddef.h \
   /usr/include/linux/types.h \
   /usr/include/math.h \
+  /usr/include/net/if.h \
   /usr/include/pthread.h \
   /usr/include/sched.h \
   /usr/include/stdc-predef.h \
@@ -724,11 +736,15 @@ src/gpu/CMakeFiles/net_gpudirecttcpx_pools_lib.dir/tx_pool.cu.o: /home/tcpx/nccl
   /usr/include/x86_64-linux-gnu/asm/ioctls.h \
   /usr/include/x86_64-linux-gnu/asm/posix_types.h \
   /usr/include/x86_64-linux-gnu/asm/posix_types_64.h \
+  /usr/include/x86_64-linux-gnu/asm/socket.h \
+  /usr/include/x86_64-linux-gnu/asm/sockios.h \
   /usr/include/x86_64-linux-gnu/asm/types.h \
   /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
   /usr/include/x86_64-linux-gnu/bits/byteswap.h \
   /usr/include/x86_64-linux-gnu/bits/confname.h \
   /usr/include/x86_64-linux-gnu/bits/cpu-set.h \
+  /usr/include/x86_64-linux-gnu/bits/dirent.h \
+  /usr/include/x86_64-linux-gnu/bits/dirent_ext.h \
   /usr/include/x86_64-linux-gnu/bits/endian.h \
   /usr/include/x86_64-linux-gnu/bits/endianness.h \
   /usr/include/x86_64-linux-gnu/bits/environments.h \
@@ -765,6 +781,10 @@ src/gpu/CMakeFiles/net_gpudirecttcpx_pools_lib.dir/tx_pool.cu.o: /home/tcpx/nccl
   /usr/include/x86_64-linux-gnu/bits/select.h \
   /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
+  /usr/include/x86_64-linux-gnu/bits/sockaddr.h \
+  /usr/include/x86_64-linux-gnu/bits/socket.h \
+  /usr/include/x86_64-linux-gnu/bits/socket2.h \
+  /usr/include/x86_64-linux-gnu/bits/socket_type.h \
   /usr/include/x86_64-linux-gnu/bits/stat.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
@@ -805,6 +825,7 @@ src/gpu/CMakeFiles/net_gpudirecttcpx_pools_lib.dir/tx_pool.cu.o: /home/tcpx/nccl
   /usr/include/x86_64-linux-gnu/bits/types/struct___jmp_buf_tag.h \
   /usr/include/x86_64-linux-gnu/bits/types/struct_iovec.h \
   /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_osockaddr.h \
   /usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h \
   /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
   /usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h \
@@ -838,10 +859,12 @@ src/gpu/CMakeFiles/net_gpudirecttcpx_pools_lib.dir/tx_pool.cu.o: /home/tcpx/nccl
   /usr/include/x86_64-linux-gnu/sys/ioctl.h \
   /usr/include/x86_64-linux-gnu/sys/select.h \
   /usr/include/x86_64-linux-gnu/sys/single_threaded.h \
+  /usr/include/x86_64-linux-gnu/sys/socket.h \
   /usr/include/x86_64-linux-gnu/sys/ttydefaults.h \
   /usr/include/x86_64-linux-gnu/sys/types.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h \
@@ -914,13 +937,27 @@ src/gpu/CMakeFiles/net_gpudirecttcpx_pools_lib.dir/tx_pool.cu.o: /home/tcpx/nccl
 
 /usr/include/x86_64-linux-gnu/bits/ioctl-types.h:
 
+/usr/include/x86_64-linux-gnu/bits/dirent.h:
+
 /usr/include/x86_64-linux-gnu/asm/types.h:
 
 /usr/include/linux/types.h:
 
+/usr/include/linux/socket.h:
+
+/usr/include/linux/netlink.h:
+
+/usr/include/linux/netdev.h:
+
+/usr/include/linux/genetlink.h:
+
+/usr/include/linux/const.h:
+
 /usr/include/asm-generic/ioctls.h:
 
 /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu/tx_pool.h:
+
+/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devmemtcp/ynl.h:
 
 /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/gpu/tx_pool.cu:
 
@@ -1112,6 +1149,8 @@ src/gpu/CMakeFiles/net_gpudirecttcpx_pools_lib.dir/tx_pool.cu.o: /home/tcpx/nccl
 
 /usr/include/google/protobuf/descriptor.h:
 
+/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devmemtcp/ynl-priv.h:
+
 /usr/include/c++/13/ext/concurrence.h:
 
 /usr/local/include/absl/base/optimization.h:
@@ -1270,6 +1309,8 @@ src/gpu/CMakeFiles/net_gpudirecttcpx_pools_lib.dir/tx_pool.cu.o: /home/tcpx/nccl
 
 /home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/macro.h:
 
+/home/tcpx/nccl-tcpx/nccl-plugin-gpudirecttcpx/src/devmemtcp/netdev-user.h:
+
 /usr/include/x86_64-linux-gnu/bits/stdio.h:
 
 /usr/include/c++/13/backward/auto_ptr.h:
@@ -1423,6 +1464,8 @@ src/rx_buf_mgr_client/proto/unix_socket_proto.pb.h:
 /usr/include/x86_64-linux-gnu/bits/posix1_lim.h:
 
 /usr/include/c++/13/ostream:
+
+/usr/include/x86_64-linux-gnu/bits/dirent_ext.h:
 
 /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h:
 
@@ -1668,6 +1711,8 @@ src/rx_buf_mgr_client/proto/unix_socket_proto.pb.h:
 
 /usr/include/linux/stddef.h:
 
+/usr/include/net/if.h:
+
 /usr/local/cuda/targets/x86_64-linux/include/crt/math_functions.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h:
@@ -1789,6 +1834,8 @@ src/rx_buf_mgr_client/proto/unix_socket_proto.pb.h:
 /usr/include/c++/13/bits/this_thread_sleep.h:
 
 /usr/include/x86_64-linux-gnu/bits/stat.h:
+
+/usr/include/dirent.h:
 
 /usr/local/cuda/targets/x86_64-linux/include/crt/sm_70_rt.h:
 
