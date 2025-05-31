@@ -21,6 +21,8 @@
 
 #define TCPX_UNPACK_MAX_QUEUE_DEPTH __TCPX_UNPACK_MAX_QUEUE_DEPTH 
 #define TCPX_UNPACK_MAX_SLICE_PAGES __TCPX_UNPACK_MAX_SLICE_PAGES
+//TCPXMODIFIED : 添加最大token数量
+#define TCPX_MAX_TOKEN_BUCKETS __TCPX_MAX_TOKEN_BUCKETS
 
 #include "arpa/inet.h"
 #include <stdint.h>
@@ -49,7 +51,9 @@ struct tcpxRecord {
   size_t pgtok_nums[TCPX_UNPACK_MAX_QUEUE_DEPTH][MAX_SOCKETS];
   size_t pgtok_cnts[TCPX_UNPACK_MAX_QUEUE_DEPTH][MAX_SOCKETS];
   int fds[TCPX_UNPACK_MAX_QUEUE_DEPTH][MAX_SOCKETS];
-  pgtok_t pgtoks[TCPX_UNPACK_MAX_QUEUE_DEPTH][MAX_SOCKETS][TCPX_UNPACK_MAX_SLICE_PAGES];
+  //TCPXMODIFIED : 添加pgtok_nums代表所有tok总数
+  // pgtok_t pgtoks[TCPX_UNPACK_MAX_QUEUE_DEPTH][MAX_SOCKETS][TCPX_UNPACK_MAX_SLICE_PAGES];
+  pgtok_t pgtoks[TCPX_UNPACK_MAX_QUEUE_DEPTH][MAX_SOCKETS][TCPX_MAX_TOKEN_BUCKETS];
 };
 
 struct tcpxNetDeviceQueue {
@@ -74,7 +78,9 @@ struct unpackSlot {
   size_t* pgtok_nums;  // [MAX_SOCKETS]
   size_t* pgtok_cnts;  // [MAX_SOCKETS]
   int* fds;            // [MAX_SOCKETS]
-  pgtok_t* pgtoks;     // [MAX_SOCKETS][TCPX_UNPACK_MAX_SLICE_PAGES]  // was [...][GPUDIRECTTCPX_PKT_PER_MSG_MAX_CNT]
+  // pgtok_t* pgtoks;     // [MAX_SOCKETS][TCPX_UNPACK_MAX_SLICE_PAGES]  // was [...][GPUDIRECTTCPX_PKT_PER_MSG_MAX_CNT]
+  //TCPXMODIFIED : 添加pgtok_nums代表所有tok总数
+  pgtok_t* pgtoks;     // [MAX_SOCKETS][TCPX_MAX_TOKEN_BUCKETS]  // was [...][GPUDIRECTTCPX_PKT_PER_MSG_MAX_CNT]
 };
 
 #endif  // NET_GPUDIRECTTCPX_DEVCOMM_UNPACK_DEFS_H_

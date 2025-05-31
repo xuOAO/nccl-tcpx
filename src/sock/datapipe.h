@@ -42,7 +42,9 @@ struct tcpxDataPipe {
   //TCPXMODIFIED : 添加pgtok_nums代表所有tok总数
   size_t* pgtok_nums;  // [1]
   size_t* pgtok_cnt;  // [1]
-  pgtok_t* pgtoks;  // [TCPX_UNPACK_MAX_SLICE_PAGES]
+  //TCPXMODIFIED : 添加pgtok_nums代表所有tok总数
+  // pgtok_t* pgtoks;  // [TCPX_UNPACK_MAX_SLICE_PAGES]
+  pgtok_t* pgtoks;  // [TCPX_MAX_TOKEN_BUCKETS]
 
   const char *flow_str;
 };

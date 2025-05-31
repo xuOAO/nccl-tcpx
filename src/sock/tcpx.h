@@ -214,17 +214,11 @@ static inline ssize_t process_recv_cmsg(struct msghdr* msg, void* data,
     p->scatter_list[p->cnt_cache].dst_off = (uint64_t) dst_offset + offset + dst_base_offset;
     p->cnt_cache++;
 
-//TCPXMODFIED : 添加最大token数量
-#define TCPX_MAX_TOKEN_NUM 1024
-    if(p->cnt_cache >= TCPX_MAX_TOKEN_NUM) {
-      WARN("received %d/%d segs, failstop, %s", p->cnt_cache, TCPX_MAX_TOKEN_NUM, p->flow_str);
+    if (p->cnt_cache >= TCPX_UNPACK_MAX_SLICE_PAGES) {
+      // WARN("idx = %d, MAX_PAGES = %d", p->cnt_cache, TCPX_UNPACK_MAX_SLICE_PAGES);
+      WARN("received %d/%d segs, failstop, %s", p->cnt_cache, TCPX_UNPACK_MAX_SLICE_PAGES, p->flow_str);
       exit(1);
     }
-    // if (p->cnt_cache >= TCPX_UNPACK_MAX_SLICE_PAGES) {
-    //   // WARN("idx = %d, MAX_PAGES = %d", p->cnt_cache, TCPX_UNPACK_MAX_SLICE_PAGES);
-    //   WARN("received %d/%d segs, failstop, %s", p->cnt_cache, TCPX_UNPACK_MAX_SLICE_PAGES, p->flow_str);
-    //   exit(1);
-    // }
     dst_offset += (size_t)len;
 
     pgtok_t pgtok = {dmv->frag_token, 1};
