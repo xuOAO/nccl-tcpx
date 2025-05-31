@@ -18,6 +18,7 @@
 #define NET_TCPX_SOCK_TCPX_H_
 
 #include <asm-generic/errno.h>
+#include <asm-generic/socket.h>
 #include <assert.h>
 #include <cstdio>
 #include <unistd.h>
@@ -152,10 +153,18 @@ static int readErrqueue(int fd, uint32_t* lower, uint32_t* upper) {
 }
 
 #include "linux/types.h"
+//TCPXMODIFIED : 添加所需结构体
+// struct devmemvec {
+//   __u32 frag_offset;
+//   __u32 frag_size;
+//   __u32 frag_token;
+// };
 struct devmemvec {
-  __u32 frag_offset;
+  __u64 frag_offset;
   __u32 frag_size;
   __u32 frag_token;
+  __u32 dmabuf_id;
+  __u32 flags;
 };
 
 static inline ssize_t process_recv_cmsg(struct msghdr* msg, void* data,
@@ -181,7 +190,7 @@ static inline ssize_t process_recv_cmsg(struct msghdr* msg, void* data,
 
     dmv = (struct devmemvec *)CMSG_DATA(cm);
     const __u32 len = dmv->frag_size;
-    if (cm->cmsg_type == SCM_DEVMEM_HEADER) {
+    if (cm->cmsg_type == SCM_DEVMEM_LINEAR) {
       // process data copied from skb's linear buffer
       if (len > 0) {
         TCPXASSERT(gpu_inline_memcpy(p->gpu_inline, ((char*) data) + offset + dst_offset,
