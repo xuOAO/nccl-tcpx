@@ -39,6 +39,8 @@ struct tcpxDataPipe {
   // cached vars for clean-up
   union loadMeta* scatter_list;
   uint64_t cnt_cache;
+  //TCPXMODIFIED : 添加pgtok_nums代表所有tok总数
+  size_t* pgtok_nums;  // [1]
   size_t* pgtok_cnt;  // [1]
   pgtok_t* pgtoks;  // [TCPX_UNPACK_MAX_SLICE_PAGES]
 

@@ -45,6 +45,8 @@ typedef devmemtoken pgtok_t;
 
 struct tcpxRecord {
   size_t fds_cnts[TCPX_UNPACK_MAX_QUEUE_DEPTH];
+  //TCPXMODIFIED : 添加pgtok_nums代表所有tok总数
+  size_t pgtok_nums[TCPX_UNPACK_MAX_QUEUE_DEPTH][MAX_SOCKETS];
   size_t pgtok_cnts[TCPX_UNPACK_MAX_QUEUE_DEPTH][MAX_SOCKETS];
   int fds[TCPX_UNPACK_MAX_QUEUE_DEPTH][MAX_SOCKETS];
   pgtok_t pgtoks[TCPX_UNPACK_MAX_QUEUE_DEPTH][MAX_SOCKETS][TCPX_UNPACK_MAX_SLICE_PAGES];
@@ -68,6 +70,8 @@ struct unpackSlot {
   
   // records to free
   size_t* fds_cnt;     // [1] just socks per comm, i.e. ns = nt * num socks per thread, remove in migration
+  //TCPXMODIFIED : 添加pgtok_cnts代表所有tok总数
+  size_t* pgtok_nums;  // [MAX_SOCKETS]
   size_t* pgtok_cnts;  // [MAX_SOCKETS]
   int* fds;            // [MAX_SOCKETS]
   pgtok_t* pgtoks;     // [MAX_SOCKETS][TCPX_UNPACK_MAX_SLICE_PAGES]  // was [...][GPUDIRECTTCPX_PKT_PER_MSG_MAX_CNT]

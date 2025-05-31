@@ -222,6 +222,8 @@ static inline ssize_t process_recv_cmsg(struct msghdr* msg, void* data,
     dst_offset += (size_t)len;
 
     pgtok_t pgtok = {dmv->frag_token, 1};
+    //TCPXMODIFIED : 添加pgtok_nums代表所有tok总数
+    (*p->pgtok_nums)++;
     if (*p->pgtok_cnt > 0) {
       pgtok_t *prev = p->pgtoks + (*p->pgtok_cnt - 1);
       if (prev->token_start + prev->token_count == dmv->frag_token) {
@@ -330,14 +332,19 @@ static inline ssize_t gpudirectTCPXRecv(int fd, void* data, int size,
   return ret;
 }
 
-static inline void do_recycle_devmem_batch(int fd, pgtok_t* pgtoks, size_t pgtok_cnt) {
+//TCPXMODIFIED : 添加pgtok_nums代表所有tok总数
+static inline void do_recycle_devmem_batch(int fd, pgtok_t* pgtoks, size_t pgtok_cnt, size_t pgtok_nums) {
   int ret;
   ret = setsockopt(fd, SOL_SOCKET, SO_DEVMEM_DONTNEED, pgtoks,
                    sizeof(pgtok_t) * pgtok_cnt);
-  if (ret != 0) {
-    WARN("do_recycle_devmem_batch %d, %p, %zu, (%d %s)", fd, pgtoks, pgtok_cnt, ret, strerror(errno));
+  // if (ret != 0) {
+  //   WARN("do_recycle_devmem_batch %d, %p, %zu, (%d %s)", fd, pgtoks, pgtok_cnt, ret, strerror(errno));
+  // }
+  // assert(ret == 0);
+  if (ret != pgtok_nums) {
+    WARN("do_recycle_devmem_batch : fd = %d, pgtok_nums = %zu, ret = %d, %s", fd, pgtok_nums, ret, strerror(errno));
+    exit(1);
   }
-  assert(ret == 0);
 }
 
 
@@ -348,12 +355,15 @@ static inline tcpxResult_t recyclePages(tcpxNetDeviceQueue* q, uint64_t q_idx) {
   // size_t syscall_cnt = 0;  // debug
   for (size_t i = 0; i < fds_cnt; i++) {
     size_t pgtok_cnt  = q->record.pgtok_cnts[q_idx][i];
+    //TCPXMODIFIED : 添加pgtok_nums代表所有tok总数
+    size_t pgtok_nums = q->record.pgtok_nums[q_idx][i];
     int fd          = q->record.fds[q_idx][i];
     pgtok_t* pgtoks = q->record.pgtoks[q_idx][i];
     // INFO(TCPX_NET, "do_recycle_devmem_bo%do1 %d %p %zu", i, fd, pgtoks, pgtok_cnt);
     if (pgtok_cnt > 0) {
       // syscall_cnt++;
-      do_recycle_devmem_batch(fd, pgtoks, pgtok_cnt);
+      //TCPXMODIFIED : 添加pgtok_nums代表所有tok总数
+      do_recycle_devmem_batch(fd, pgtoks, pgtok_cnt, pgtok_nums);
     }
   }
   return tcpxSuccess;

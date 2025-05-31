@@ -1077,8 +1077,13 @@ static void enqueueTask(struct tcpxComm* comm,
     u->fds[sockId] = comm->fd_data[sockId].fd;
     t->pipe->pgtoks = &(u->pgtoks[sockId * TCPX_UNPACK_MAX_SLICE_PAGES]);
     t->pipe->pgtok_cnt = &(u->pgtok_cnts[sockId]);
+    //TCPXMODIFIED : 添加pgtok_nums代表所有tok总数
+    t->pipe->pgtok_nums = &(u->pgtok_nums[sockId]);
     if (t->pipe->pgtok_cnt)
       *(t->pipe->pgtok_cnt) = 0;
+    //TCPXMODIFIED : 添加pgtok_nums代表所有tok总数
+    if (t->pipe->pgtok_nums)
+      *(t->pipe->pgtok_nums) = 0;
   }
   t->pipe->flow_str = comm->fd_data[sockId].flow_str;
   tcpxTimeoutDetectionReset(t->timeout);
@@ -1317,6 +1322,8 @@ static tcpxResult_t tcpxCommProgress(struct tcpxComm* comm) {
         ar->unpack_slot.cnt_cache = 0;
         *(ar->unpack_slot.fds_cnt) = comm->num_socks;
         memset(ar->unpack_slot.pgtok_cnts, 0, MAX_SOCKETS * sizeof(size_t));
+        //TCPXMODIFIED : 添加pgtok_nums代表所有tok总数
+        memset(ar->unpack_slot.pgtok_nums, 0, MAX_SOCKETS * sizeof(size_t));
       }
       struct tcpxTaskQueue* tasks =
           &(comm->fd_data[ar->next_sock_id].tasks);

@@ -39,6 +39,8 @@ static inline tcpxResult_t __tcpxNetDeviceQueueNextFree(struct tcpxNetDeviceQueu
     _slot->cnt_cache = 0;
 
     _slot->fds_cnt = nullptr;
+    //TCPXMODIFIED : 添加pgtok_nums代表所有tok总数
+    _slot->pgtok_nums = nullptr;
     _slot->pgtok_cnts = nullptr;
     _slot->fds = nullptr;
     _slot->pgtoks = nullptr;
@@ -54,6 +56,8 @@ static inline tcpxResult_t __tcpxNetDeviceQueueNextFree(struct tcpxNetDeviceQueu
     _slot->cnt_cache = 0;
 
     _slot->fds_cnt = handle->record.fds_cnts + q_idx;
+    //TCPXMODIFIED : 添加pgtok_nums代表所有tok总数
+    _slot->pgtok_nums = handle->record.pgtok_nums[q_idx];
     _slot->pgtok_cnts = handle->record.pgtok_cnts[q_idx];
     _slot->fds = handle->record.fds[q_idx];
     _slot->pgtoks = (pgtok_t *)handle->record.pgtoks[q_idx];

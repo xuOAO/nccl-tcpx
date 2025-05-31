@@ -36,6 +36,8 @@ void tcpxDataPipeInit(tcpxDataPipe* p, size_t sz, void *gpu) {
   memset(p->scatter_list, 0,
          sizeof(union loadMeta) * TCPX_UNPACK_MAX_SLICE_PAGES);
   p->cnt_cache = 0;
+  //TCPXMODIFIED : 添加pgtok_nums代表所有tok总数
+  p->pgtok_nums = 0;
   p->pgtok_cnt = 0;
   p->pgtoks = nullptr;
 }
